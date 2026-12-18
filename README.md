@@ -47,17 +47,10 @@ Each source has its own USB bridge and DAC, and each output has its own headphon
 
 ```mermaid
 flowchart LR
-  PC["Computer<br/>USB-C"] --> HUB["USB hub<br/>CH334F"]
-  HUB --> BR["4 × USB audio bridge<br/>PCM2706C"]
-  BR -- "I²S" --> ISO["Isolation buffers<br/>74LVC125A"]
-  ISO --> DAC["4 × DAC<br/>PCM5102A"]
-  DAC --> BUF["4 × buffer<br/>OPA1612"]
-  BUF --> SW["Source switches<br/>outputs 2–4"]
-  SW --> VOL["4 × volume"]
-  VOL --> AMP["4 × headphone driver<br/>OPA1622"]
-  AMP --> JACK["4 × 6.35 mm jack"]
-  DC["5V DC<br/>USB-C"] --> PWR["Low-noise supplies<br/>3.3 V, +4.2 V, −3.9 V"]
-  PWR --> DAC & BUF & AMP
+  USB["<b>USB in</b><br/>Hub CH334F<br/>4 × bridge<br/>PCM2706C"] -- "I²S" --> DAC["<b>Convert</b><br/>4 × isolation<br/>74LVC125A<br/>4 × DAC<br/>PCM5102A"]
+  DAC --> SEL["<b>Control</b><br/>4 × buffer<br/>OPA1612<br/>3 × switch<br/>4 × volume"]
+  SEL --> AMP["<b>Drive</b><br/>4 × driver<br/>OPA1622<br/>4 × 6.35 mm<br/>jack"]
+  DC["<b>5V DC in</b><br/>3.3 V, +4.2 V<br/>−3.9 V supplies"] --> DAC & SEL & AMP
 ```
 
 - **Two power domains:** USB powers only the hub and the bridges. The DACs and amplifiers run from the 5 V input, so the
