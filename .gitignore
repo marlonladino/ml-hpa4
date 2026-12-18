@@ -1,0 +1,16 @@
+.venv
+__pycache__/
+*.pyc
+.DS_Store
+hw/*-backups/
+hw/*.lck
+hw/fp-info-cache
+hw/~*
+tools/
+# 3D models from EasyEDA/LCSC are third-party files and are not redistributed here. Fetch them with
+# easyeda2kicad --full --lcsc_id=<C#> --output hw/libs/lcsc/lcsc  (README, "Rebuild")
+hw/libs/lcsc/lcsc.3dshapes/
+# intermediate build files
+out/pcb/
+out/schematic/hpa4.net
+out/fab/work/

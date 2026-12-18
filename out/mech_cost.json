@@ -1,0 +1,10 @@
+{
+ "filament_g_per_unit": 177,
+ "filament_usd_per_unit": 4.42,
+ "hardware_usd_per_unit": 1.9,
+ "assumptions": {
+  "petg_usd_per_kg": 25.0,
+  "solid_fraction": 0.85,
+  "hardware_prices": "typical small-pack"
+ }
+}

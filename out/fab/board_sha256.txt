@@ -1,0 +1,1 @@
+613bae8c9cbcd2c9e55de818c98ef4ba2c6ec128bbb2ed27f718fe64c6d5e508  hw/hpa4.kicad_pcb

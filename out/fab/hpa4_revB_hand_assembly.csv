@@ -1,0 +1,4 @@
+Designator,Comment,Manufacturer,MPN,LCSC Part #,Footprint,Side,Qty per board,Assembly step
+"J501,J601,J701,J801",NMJ6HCD2,Neutrik,NMJ6HCD2,C368502,Connector_Audio:Jack_6.35mm_Neutrik_NMJ6HCD2_Horizontal,top,4,"1 (pre-cut R/S pins to 2.1 mm below the seating plane, then solder: 0.5 +-0.1 mm below the board)"
+"RV501,RV601,RV701,RV801",10k 15A,ALPSALPINE,RK09712200HA,C470545,lcsc:RES-ADJ-TH_RK0971221XXX,bottom,4,"3 (bottom side, after the 1.0 mm FR4 spacer; solder on the top side)"
+"SW601,SW701,SW801",2MD3 On-Off-On,Dailywell,2MD3T2B1M6RES,C545196,lcsc:SW-TH_2MD3T2B1M6RES,top,3,1 (with the jacks)

@@ -1,0 +1,1265 @@
+[
+ {
+  "footprint": "Capacitor_SMD:C_0603_1608Metric",
+  "lcsc": "C107043",
+  "easyeda_package": "C0603",
+  "pads_kicad": 2,
+  "common_numbers": 2,
+  "phi": 0,
+  "offset": 0,
+  "centre_q": [
+   0.0,
+   0.0
+  ],
+  "residual_mm": 0.075,
+  "next_best": [
+   90,
+   1.044
+  ],
+  "pin1_kicad": [
+   -0.775,
+   0.0
+  ],
+  "pin1_easyeda": [
+   -0.7,
+   0.0
+  ],
+  "status": "ok"
+ },
+ {
+  "footprint": "Capacitor_SMD:C_0603_1608Metric",
+  "lcsc": "C14663",
+  "easyeda_package": "C0603",
+  "pads_kicad": 2,
+  "common_numbers": 2,
+  "phi": 0,
+  "offset": 0,
+  "centre_q": [
+   0.0,
+   0.0
+  ],
+  "residual_mm": 0.075,
+  "next_best": [
+   90,
+   1.044
+  ],
+  "pin1_kicad": [
+   -0.775,
+   0.0
+  ],
+  "pin1_easyeda": [
+   -0.7,
+   0.0
+  ],
+  "status": "ok"
+ },
+ {
+  "footprint": "Capacitor_SMD:C_0603_1608Metric",
+  "lcsc": "C15849",
+  "easyeda_package": "C0603",
+  "pads_kicad": 2,
+  "common_numbers": 2,
+  "phi": 0,
+  "offset": 0,
+  "centre_q": [
+   0.0,
+   0.0
+  ],
+  "residual_mm": 0.075,
+  "next_best": [
+   90,
+   1.044
+  ],
+  "pin1_kicad": [
+   -0.775,
+   0.0
+  ],
+  "pin1_easyeda": [
+   -0.7,
+   0.0
+  ],
+  "status": "ok"
+ },
+ {
+  "footprint": "Capacitor_SMD:C_0603_1608Metric",
+  "lcsc": "C1663",
+  "easyeda_package": "C0603",
+  "pads_kicad": 2,
+  "common_numbers": 2,
+  "phi": 0,
+  "offset": 0,
+  "centre_q": [
+   0.0,
+   0.0
+  ],
+  "residual_mm": 0.075,
+  "next_best": [
+   90,
+   1.044
+  ],
+  "pin1_kicad": [
+   -0.775,
+   0.0
+  ],
+  "pin1_easyeda": [
+   -0.7,
+   0.0
+  ],
+  "status": "ok"
+ },
+ {
+  "footprint": "Capacitor_SMD:C_0603_1608Metric",
+  "lcsc": "C23630",
+  "easyeda_package": "C0603",
+  "pads_kicad": 2,
+  "common_numbers": 2,
+  "phi": 0,
+  "offset": 0,
+  "centre_q": [
+   0.0,
+   0.0
+  ],
+  "residual_mm": 0.075,
+  "next_best": [
+   90,
+   1.044
+  ],
+  "pin1_kicad": [
+   -0.775,
+   0.0
+  ],
+  "pin1_easyeda": [
+   -0.7,
+   0.0
+  ],
+  "status": "ok"
+ },
+ {
+  "footprint": "Capacitor_SMD:C_0805_2012Metric",
+  "lcsc": "C15850",
+  "easyeda_package": "C0805",
+  "pads_kicad": 2,
+  "common_numbers": 2,
+  "phi": 0,
+  "offset": 0,
+  "centre_q": [
+   0.0,
+   0.0
+  ],
+  "residual_mm": 0.05,
+  "next_best": [
+   90,
+   1.379
+  ],
+  "pin1_kicad": [
+   -0.95,
+   -0.0
+  ],
+  "pin1_easyeda": [
+   -1.0,
+   0.0
+  ],
+  "status": "ok"
+ },
+ {
+  "footprint": "Capacitor_SMD:C_0805_2012Metric",
+  "lcsc": "C1779",
+  "easyeda_package": "C0805",
+  "pads_kicad": 2,
+  "common_numbers": 2,
+  "phi": 0,
+  "offset": 0,
+  "centre_q": [
+   0.0,
+   0.0
+  ],
+  "residual_mm": 0.05,
+  "next_best": [
+   90,
+   1.379
+  ],
+  "pin1_kicad": [
+   -0.95,
+   0.0
+  ],
+  "pin1_easyeda": [
+   -1.0,
+   0.0
+  ],
+  "status": "ok"
+ },
+ {
+  "footprint": "Capacitor_SMD:C_0805_2012Metric",
+  "lcsc": "C45783",
+  "easyeda_package": "C0805",
+  "pads_kicad": 2,
+  "common_numbers": 2,
+  "phi": 0,
+  "offset": 0,
+  "centre_q": [
+   0.0,
+   0.0
+  ],
+  "residual_mm": 0.05,
+  "next_best": [
+   90,
+   1.379
+  ],
+  "pin1_kicad": [
+   -0.95,
+   0.0
+  ],
+  "pin1_easyeda": [
+   -1.0,
+   0.0
+  ],
+  "status": "ok"
+ },
+ {
+  "footprint": "Connector_USB:USB_C_Receptacle_HRO_TYPE-C-31-M-12",
+  "lcsc": "C165948",
+  "easyeda_package": "USB-C_SMD-TYPE-C-31-M-12_1",
+  "pads_kicad": 22,
+  "common_numbers": 17,
+  "phi": 0,
+  "offset": 0,
+  "centre_q": [
+   0.0,
+   -1.498
+  ],
+  "residual_mm": 0.0889,
+  "next_best": [
+   270,
+   5.8
+  ],
+  "pin1_kicad": null,
+  "pin1_easyeda": null,
+  "status": "ok"
+ },
+ {
+  "footprint": "Crystal:Crystal_SMD_3225-4Pin_3.2x2.5mm",
+  "lcsc": "C9002",
+  "easyeda_package": "CRYSTAL-SMD_4P-L3.2-W2.5-BL",
+  "pads_kicad": 4,
+  "common_numbers": 4,
+  "phi": 0,
+  "offset": 0,
+  "centre_q": [
+   0.0,
+   0.0
+  ],
+  "residual_mm": 0.0001,
+  "next_best": [
+   90,
+   1.966
+  ],
+  "pin1_kicad": [
+   -1.1,
+   0.85
+  ],
+  "pin1_easyeda": [
+   -1.1001,
+   0.85
+  ],
+  "status": "ok"
+ },
+ {
+  "footprint": "Diode_SMD:D_SMA",
+  "lcsc": "C19077525",
+  "easyeda_package": "SMA_L4.3-W2.6-LS5.1-RD",
+  "pads_kicad": 2,
+  "common_numbers": 2,
+  "phi": 0,
+  "offset": 0,
+  "centre_q": [
+   0.0,
+   0.0
+  ],
+  "residual_mm": 0.2,
+  "next_best": [
+   90,
+   2.973
+  ],
+  "pin1_kicad": [
+   -2.0,
+   0.0
+  ],
+  "pin1_easyeda": [
+   -2.2,
+   0.0
+  ],
+  "status": "ok"
+ },
+ {
+  "footprint": "Inductor_SMD:L_0805_2012Metric",
+  "lcsc": "C85840",
+  "easyeda_package": "L0805",
+  "pads_kicad": 2,
+  "common_numbers": 2,
+  "phi": 0,
+  "offset": 0,
+  "centre_q": [
+   0.0,
+   0.0
+  ],
+  "residual_mm": 0.0963,
+  "next_best": [
+   90,
+   1.436
+  ],
+  "pin1_kicad": [
+   -1.0625,
+   0.0
+  ],
+  "pin1_easyeda": [
+   -0.9662,
+   0.0
+  ],
+  "status": "ok"
+ },
+ {
+  "footprint": "Package_DFN_QFN:QFN-24-1EP_4x4mm_P0.5mm_EP2.6x2.6mm",
+  "lcsc": "C5187527",
+  "easyeda_package": "QFN-24_L4.0-W4.0-P0.50-BL-EP2.8",
+  "pads_kicad": 31,
+  "common_numbers": 25,
+  "phi": 90,
+  "offset": 270,
+  "centre_q": [
+   0.0,
+   0.0
+  ],
+  "residual_mm": 0.0625,
+  "next_best": [
+   0,
+   3.322
+  ],
+  "pin1_kicad": [
+   -1.9375,
+   -1.25
+  ],
+  "pin1_easyeda": [
+   -1.2499,
+   2.0
+  ],
+  "status": "ok"
+ },
+ {
+  "footprint": "Package_DFN_QFN:Texas_VQFN-HR-12_2x2.5mm_P0.5mm",
+  "lcsc": "C485916",
+  "easyeda_package": "VQFN-HR-12_L2.5-W2.0-P0.50-BL",
+  "pads_kicad": 12,
+  "common_numbers": 12,
+  "phi": 90,
+  "offset": 270,
+  "centre_q": [
+   0.0,
+   0.0
+  ],
+  "residual_mm": 0.0001,
+  "next_best": [
+   0,
+   1.942
+  ],
+  "pin1_kicad": [
+   -0.675,
+   -0.35
+  ],
+  "pin1_easyeda": [
+   -0.3501,
+   0.6749
+  ],
+  "status": "ok"
+ },
+ {
+  "footprint": "Package_QFP:TQFP-32_7x7mm_P0.8mm",
+  "lcsc": "C2651268",
+  "easyeda_package": "TQFP-32_L7.0-W7.0-P0.80-LS9.0-BL",
+  "pads_kicad": 32,
+  "common_numbers": 32,
+  "phi": 90,
+  "offset": 270,
+  "centre_q": [
+   0.0,
+   0.0
+  ],
+  "residual_mm": 0.219,
+  "next_best": [
+   0,
+   7.31
+  ],
+  "pin1_kicad": [
+   -4.1625,
+   -2.8
+  ],
+  "pin1_easyeda": [
+   -2.8,
+   4.3688
+  ],
+  "status": "ok"
+ },
+ {
+  "footprint": "Package_SO:SOIC-8_3.9x4.9mm_P1.27mm",
+  "lcsc": "C94590",
+  "easyeda_package": "SOIC-8_L5.0-W4.0-P1.27-LS6.0-BL",
+  "pads_kicad": 8,
+  "common_numbers": 8,
+  "phi": 90,
+  "offset": 270,
+  "centre_q": [
+   0.0,
+   0.0
+  ],
+  "residual_mm": 0.2301,
+  "next_best": [
+   180,
+   4.645
+  ],
+  "pin1_kicad": [
+   -2.475,
+   -1.905
+  ],
+  "pin1_easyeda": [
+   -1.905,
+   2.7051
+  ],
+  "status": "ok"
+ },
+ {
+  "footprint": "Package_SO:TSSOP-14_4.4x5mm_P0.65mm",
+  "lcsc": "C6059",
+  "easyeda_package": "TSSOP-14_L5.0-W4.4-P0.65-LS6.4-BL",
+  "pads_kicad": 14,
+  "common_numbers": 14,
+  "phi": 90,
+  "offset": 270,
+  "centre_q": [
+   0.0,
+   0.0
+  ],
+  "residual_mm": 0.0749,
+  "next_best": [
+   180,
+   4.899
+  ],
+  "pin1_kicad": [
+   -2.875,
+   -1.95
+  ],
+  "pin1_easyeda": [
+   -1.95,
+   2.8001
+  ],
+  "status": "ok"
+ },
+ {
+  "footprint": "Package_SO:TSSOP-20_4.4x6.5mm_P0.65mm",
+  "lcsc": "C107671",
+  "easyeda_package": "TSSOP-20_L6.5-W4.4-P0.65-LS6.4-BL",
+  "pads_kicad": 20,
+  "common_numbers": 20,
+  "phi": 90,
+  "offset": 270,
+  "centre_q": [
+   0.0,
+   0.0
+  ],
+  "residual_mm": 0.0085,
+  "next_best": [
+   0,
+   5.796
+  ],
+  "pin1_kicad": [
+   -2.8625,
+   -2.925
+  ],
+  "pin1_easyeda": [
+   -2.9251,
+   2.871
+  ],
+  "status": "ok"
+ },
+ {
+  "footprint": "Package_SON:Texas_DRC0010J",
+  "lcsc": "C2876559",
+  "easyeda_package": "VSON-10_L3.0-W3.0-P0.50-BL-EP1.65",
+  "pads_kicad": 14,
+  "common_numbers": 11,
+  "phi": 90,
+  "offset": 270,
+  "centre_q": [
+   0.0,
+   0.0
+  ],
+  "residual_mm": 0.0674,
+  "next_best": [
+   180,
+   2.5
+  ],
+  "pin1_kicad": [
+   -1.4,
+   -1.0
+  ],
+  "pin1_easyeda": [
+   -1.0,
+   1.4674
+  ],
+  "status": "ok"
+ },
+ {
+  "footprint": "Package_SON:Texas_DSG0008A_WSON-8-1EP_2x2mm_P0.5mm_EP0.9x1.6mm",
+  "lcsc": "C129351",
+  "easyeda_package": "WSON-8_L2.0-W2.0-P0.65-BL-EP",
+  "pads_kicad": 10,
+  "common_numbers": 9,
+  "phi": 90,
+  "offset": 270,
+  "centre_q": [
+   0.0,
+   0.0
+  ],
+  "residual_mm": 0.0224,
+  "next_best": [
+   0,
+   1.709
+  ],
+  "pin1_kicad": [
+   -0.95,
+   -0.75
+  ],
+  "pin1_easyeda": [
+   -0.7501,
+   0.9276
+  ],
+  "status": "ok"
+ },
+ {
+  "footprint": "Package_SON:WSON-6-1EP_2x2mm_P0.65mm_EP1x1.6mm",
+  "lcsc": "C477447",
+  "easyeda_package": "WSON-6_L2.0-W2.0-P0.65-BL-EP",
+  "pads_kicad": 9,
+  "common_numbers": 7,
+  "phi": 90,
+  "offset": 270,
+  "centre_q": [
+   0.0,
+   0.0
+  ],
+  "residual_mm": 0.0877,
+  "next_best": [
+   0,
+   1.642
+  ],
+  "pin1_kicad": [
+   -0.8875,
+   -0.65
+  ],
+  "pin1_easyeda": [
+   -0.6501,
+   0.9752
+  ],
+  "status": "ok"
+ },
+ {
+  "footprint": "Package_TO_SOT_SMD:SOT-23",
+  "lcsc": "C20917",
+  "easyeda_package": "SOT-23-3_L2.9-W1.3-P1.90-LS2.4-BR",
+  "pads_kicad": 3,
+  "common_numbers": 3,
+  "phi": 180,
+  "offset": 180,
+  "centre_q": [
+   0.0,
+   0.0
+  ],
+  "residual_mm": 0.0625,
+  "next_best": [
+   270,
+   1.95
+  ],
+  "pin1_kicad": [
+   -0.9375,
+   -0.95
+  ],
+  "pin1_easyeda": [
+   1.0,
+   0.95
+  ],
+  "status": "ok"
+ },
+ {
+  "footprint": "Package_TO_SOT_SMD:SOT-23",
+  "lcsc": "C916424",
+  "easyeda_package": "SOT-23-3_L2.9-W1.3-P1.90-LS2.4-BR",
+  "pads_kicad": 3,
+  "common_numbers": 3,
+  "phi": 180,
+  "offset": 180,
+  "centre_q": [
+   0.0,
+   0.0
+  ],
+  "residual_mm": 0.0625,
+  "next_best": [
+   270,
+   1.95
+  ],
+  "pin1_kicad": [
+   -0.9375,
+   -0.95
+  ],
+  "pin1_easyeda": [
+   1.0,
+   0.95
+  ],
+  "status": "ok"
+ },
+ {
+  "footprint": "Package_TO_SOT_SMD:SOT-23-5",
+  "lcsc": "C2862740",
+  "easyeda_package": "SOT-23-5_L2.9-W1.6-P0.95-LS2.8-BR",
+  "pads_kicad": 5,
+  "common_numbers": 5,
+  "phi": 180,
+  "offset": 180,
+  "centre_q": [
+   0.0,
+   0.0
+  ],
+  "residual_mm": 0.0374,
+  "next_best": [
+   270,
+   2.093
+  ],
+  "pin1_kicad": [
+   -1.1375,
+   -0.95
+  ],
+  "pin1_easyeda": [
+   1.1,
+   0.9498
+  ],
+  "status": "ok"
+ },
+ {
+  "footprint": "Package_TO_SOT_SMD:SOT-23-5",
+  "lcsc": "C2877861",
+  "easyeda_package": "SOT-23-5_L2.9-W1.6-P0.95-LS2.8-BR",
+  "pads_kicad": 5,
+  "common_numbers": 5,
+  "phi": 180,
+  "offset": 180,
+  "centre_q": [
+   0.0,
+   0.0
+  ],
+  "residual_mm": 0.0374,
+  "next_best": [
+   270,
+   2.093
+  ],
+  "pin1_kicad": [
+   -1.1375,
+   -0.95
+  ],
+  "pin1_easyeda": [
+   1.1,
+   0.9498
+  ],
+  "status": "ok"
+ },
+ {
+  "footprint": "Package_TO_SOT_SMD:SOT-23-6",
+  "lcsc": "C46506",
+  "easyeda_package": "SOT-23-6_L2.9-W1.6-P0.95-LS2.8-BR",
+  "pads_kicad": 6,
+  "common_numbers": 6,
+  "phi": 180,
+  "offset": 180,
+  "centre_q": [
+   0.0,
+   0.0
+  ],
+  "residual_mm": 0.2125,
+  "next_best": [
+   270,
+   2.308
+  ],
+  "pin1_kicad": [
+   -1.1375,
+   -0.95
+  ],
+  "pin1_easyeda": [
+   1.35,
+   0.95
+  ],
+  "status": "ok"
+ },
+ {
+  "footprint": "Package_TO_SOT_SMD:SOT-23-6",
+  "lcsc": "C55266",
+  "easyeda_package": "SOT-23-6_L2.9-W1.6-P0.95-LS2.8-BR",
+  "pads_kicad": 6,
+  "common_numbers": 6,
+  "phi": 180,
+  "offset": 180,
+  "centre_q": [
+   0.0,
+   0.0
+  ],
+  "residual_mm": 0.2125,
+  "next_best": [
+   270,
+   2.308
+  ],
+  "pin1_kicad": [
+   -1.1375,
+   -0.95
+  ],
+  "pin1_easyeda": [
+   1.35,
+   0.95
+  ],
+  "status": "ok"
+ },
+ {
+  "footprint": "Package_TO_SOT_SMD:SOT-23-6",
+  "lcsc": "C7519",
+  "easyeda_package": "SOT-23-6_L2.9-W1.6-P0.95-LS2.8-BL",
+  "pads_kicad": 6,
+  "common_numbers": 6,
+  "phi": 90,
+  "offset": 270,
+  "centre_q": [
+   0.0,
+   0.0
+  ],
+  "residual_mm": 0.0116,
+  "next_best": [
+   0,
+   2.107
+  ],
+  "pin1_kicad": [
+   -1.1375,
+   -0.95
+  ],
+  "pin1_easyeda": [
+   -0.95,
+   1.1491
+  ],
+  "status": "ok"
+ },
+ {
+  "footprint": "Package_TO_SOT_SMD:SOT-353_SC-70-5",
+  "lcsc": "C10425",
+  "easyeda_package": "SC-70-5_L2.1-W1.3-P0.65-LS2.1-BR",
+  "pads_kicad": 5,
+  "common_numbers": 5,
+  "phi": 180,
+  "offset": 180,
+  "centre_q": [
+   0.0,
+   0.0
+  ],
+  "residual_mm": 0.2626,
+  "next_best": [
+   270,
+   1.76
+  ],
+  "pin1_kicad": [
+   -0.8375,
+   -0.65
+  ],
+  "pin1_easyeda": [
+   1.1001,
+   0.65
+  ],
+  "status": "ok"
+ },
+ {
+  "footprint": "Resistor_SMD:R_0603_1608Metric",
+  "lcsc": "C21190",
+  "easyeda_package": "R0603",
+  "pads_kicad": 2,
+  "common_numbers": 2,
+  "phi": 0,
+  "offset": 0,
+  "centre_q": [
+   0.0,
+   0.0
+  ],
+  "residual_mm": 0.0716,
+  "next_best": [
+   90,
+   1.117
+  ],
+  "pin1_kicad": [
+   -0.825,
+   0.0
+  ],
+  "pin1_easyeda": [
+   -0.7534,
+   0.0
+  ],
+  "status": "ok"
+ },
+ {
+  "footprint": "Resistor_SMD:R_0603_1608Metric",
+  "lcsc": "C22809",
+  "easyeda_package": "R0603",
+  "pads_kicad": 2,
+  "common_numbers": 2,
+  "phi": 0,
+  "offset": 0,
+  "centre_q": [
+   0.0,
+   0.0
+  ],
+  "residual_mm": 0.0716,
+  "next_best": [
+   90,
+   1.117
+  ],
+  "pin1_kicad": [
+   -0.825,
+   0.0
+  ],
+  "pin1_easyeda": [
+   -0.7534,
+   0.0
+  ],
+  "status": "ok"
+ },
+ {
+  "footprint": "Resistor_SMD:R_0603_1608Metric",
+  "lcsc": "C22843",
+  "easyeda_package": "R0603",
+  "pads_kicad": 2,
+  "common_numbers": 2,
+  "phi": 0,
+  "offset": 0,
+  "centre_q": [
+   0.0,
+   0.0
+  ],
+  "residual_mm": 0.0716,
+  "next_best": [
+   90,
+   1.117
+  ],
+  "pin1_kicad": [
+   -0.825,
+   0.0
+  ],
+  "pin1_easyeda": [
+   -0.7534,
+   0.0
+  ],
+  "status": "ok"
+ },
+ {
+  "footprint": "Resistor_SMD:R_0603_1608Metric",
+  "lcsc": "C22935",
+  "easyeda_package": "R0603",
+  "pads_kicad": 2,
+  "common_numbers": 2,
+  "phi": 0,
+  "offset": 0,
+  "centre_q": [
+   0.0,
+   0.0
+  ],
+  "residual_mm": 0.0716,
+  "next_best": [
+   90,
+   1.117
+  ],
+  "pin1_kicad": [
+   -0.825,
+   -0.0
+  ],
+  "pin1_easyeda": [
+   -0.7534,
+   0.0
+  ],
+  "status": "ok"
+ },
+ {
+  "footprint": "Resistor_SMD:R_0603_1608Metric",
+  "lcsc": "C22961",
+  "easyeda_package": "R0603",
+  "pads_kicad": 2,
+  "common_numbers": 2,
+  "phi": 0,
+  "offset": 0,
+  "centre_q": [
+   0.0,
+   0.0
+  ],
+  "residual_mm": 0.0716,
+  "next_best": [
+   90,
+   1.117
+  ],
+  "pin1_kicad": [
+   -0.825,
+   0.0
+  ],
+  "pin1_easyeda": [
+   -0.7534,
+   0.0
+  ],
+  "status": "ok"
+ },
+ {
+  "footprint": "Resistor_SMD:R_0603_1608Metric",
+  "lcsc": "C23137",
+  "easyeda_package": "R0603",
+  "pads_kicad": 2,
+  "common_numbers": 2,
+  "phi": 0,
+  "offset": 0,
+  "centre_q": [
+   0.0,
+   0.0
+  ],
+  "residual_mm": 0.0716,
+  "next_best": [
+   90,
+   1.117
+  ],
+  "pin1_kicad": [
+   -0.825,
+   0.0
+  ],
+  "pin1_easyeda": [
+   -0.7534,
+   0.0
+  ],
+  "status": "ok"
+ },
+ {
+  "footprint": "Resistor_SMD:R_0603_1608Metric",
+  "lcsc": "C23153",
+  "easyeda_package": "R0603",
+  "pads_kicad": 2,
+  "common_numbers": 2,
+  "phi": 0,
+  "offset": 0,
+  "centre_q": [
+   0.0,
+   0.0
+  ],
+  "residual_mm": 0.0716,
+  "next_best": [
+   90,
+   1.117
+  ],
+  "pin1_kicad": [
+   -0.825,
+   0.0
+  ],
+  "pin1_easyeda": [
+   -0.7534,
+   0.0
+  ],
+  "status": "ok"
+ },
+ {
+  "footprint": "Resistor_SMD:R_0603_1608Metric",
+  "lcsc": "C23162",
+  "easyeda_package": "R0603",
+  "pads_kicad": 2,
+  "common_numbers": 2,
+  "phi": 0,
+  "offset": 0,
+  "centre_q": [
+   0.0,
+   0.0
+  ],
+  "residual_mm": 0.0716,
+  "next_best": [
+   90,
+   1.117
+  ],
+  "pin1_kicad": [
+   -0.825,
+   0.0
+  ],
+  "pin1_easyeda": [
+   -0.7534,
+   0.0
+  ],
+  "status": "ok"
+ },
+ {
+  "footprint": "Resistor_SMD:R_0603_1608Metric",
+  "lcsc": "C23172",
+  "easyeda_package": "R0603",
+  "pads_kicad": 2,
+  "common_numbers": 2,
+  "phi": 0,
+  "offset": 0,
+  "centre_q": [
+   0.0,
+   0.0
+  ],
+  "residual_mm": 0.0716,
+  "next_best": [
+   90,
+   1.117
+  ],
+  "pin1_kicad": [
+   -0.825,
+   0.0
+  ],
+  "pin1_easyeda": [
+   -0.7534,
+   0.0
+  ],
+  "status": "ok"
+ },
+ {
+  "footprint": "Resistor_SMD:R_0603_1608Metric",
+  "lcsc": "C23179",
+  "easyeda_package": "R0603",
+  "pads_kicad": 2,
+  "common_numbers": 2,
+  "phi": 0,
+  "offset": 0,
+  "centre_q": [
+   0.0,
+   0.0
+  ],
+  "residual_mm": 0.0716,
+  "next_best": [
+   90,
+   1.117
+  ],
+  "pin1_kicad": [
+   -0.825,
+   0.0
+  ],
+  "pin1_easyeda": [
+   -0.7534,
+   0.0
+  ],
+  "status": "ok"
+ },
+ {
+  "footprint": "Resistor_SMD:R_0603_1608Metric",
+  "lcsc": "C23186",
+  "easyeda_package": "R0603",
+  "pads_kicad": 2,
+  "common_numbers": 2,
+  "phi": 0,
+  "offset": 0,
+  "centre_q": [
+   0.0,
+   0.0
+  ],
+  "residual_mm": 0.0716,
+  "next_best": [
+   90,
+   1.117
+  ],
+  "pin1_kicad": [
+   -0.825,
+   0.0
+  ],
+  "pin1_easyeda": [
+   -0.7534,
+   0.0
+  ],
+  "status": "ok"
+ },
+ {
+  "footprint": "Resistor_SMD:R_0603_1608Metric",
+  "lcsc": "C23254",
+  "easyeda_package": "R0603",
+  "pads_kicad": 2,
+  "common_numbers": 2,
+  "phi": 0,
+  "offset": 0,
+  "centre_q": [
+   0.0,
+   0.0
+  ],
+  "residual_mm": 0.0716,
+  "next_best": [
+   90,
+   1.117
+  ],
+  "pin1_kicad": [
+   -0.825,
+   -0.0
+  ],
+  "pin1_easyeda": [
+   -0.7534,
+   0.0
+  ],
+  "status": "ok"
+ },
+ {
+  "footprint": "Resistor_SMD:R_0603_1608Metric",
+  "lcsc": "C23345",
+  "easyeda_package": "R0603",
+  "pads_kicad": 2,
+  "common_numbers": 2,
+  "phi": 0,
+  "offset": 0,
+  "centre_q": [
+   0.0,
+   0.0
+  ],
+  "residual_mm": 0.0716,
+  "next_best": [
+   90,
+   1.117
+  ],
+  "pin1_kicad": [
+   -0.825,
+   0.0
+  ],
+  "pin1_easyeda": [
+   -0.7534,
+   0.0
+  ],
+  "status": "ok"
+ },
+ {
+  "footprint": "Resistor_SMD:R_0603_1608Metric",
+  "lcsc": "C25803",
+  "easyeda_package": "R0603",
+  "pads_kicad": 2,
+  "common_numbers": 2,
+  "phi": 0,
+  "offset": 0,
+  "centre_q": [
+   0.0,
+   0.0
+  ],
+  "residual_mm": 0.0716,
+  "next_best": [
+   90,
+   1.117
+  ],
+  "pin1_kicad": [
+   -0.825,
+   0.0
+  ],
+  "pin1_easyeda": [
+   -0.7534,
+   0.0
+  ],
+  "status": "ok"
+ },
+ {
+  "footprint": "Resistor_SMD:R_0603_1608Metric",
+  "lcsc": "C25804",
+  "easyeda_package": "R0603",
+  "pads_kicad": 2,
+  "common_numbers": 2,
+  "phi": 0,
+  "offset": 0,
+  "centre_q": [
+   0.0,
+   0.0
+  ],
+  "residual_mm": 0.0716,
+  "next_best": [
+   90,
+   1.117
+  ],
+  "pin1_kicad": [
+   -0.825,
+   0.0
+  ],
+  "pin1_easyeda": [
+   -0.7534,
+   0.0
+  ],
+  "status": "ok"
+ },
+ {
+  "footprint": "Resistor_SMD:R_0603_1608Metric",
+  "lcsc": "C4190",
+  "easyeda_package": "R0603",
+  "pads_kicad": 2,
+  "common_numbers": 2,
+  "phi": 0,
+  "offset": 0,
+  "centre_q": [
+   0.0,
+   0.0
+  ],
+  "residual_mm": 0.0716,
+  "next_best": [
+   90,
+   1.117
+  ],
+  "pin1_kicad": [
+   -0.825,
+   0.0
+  ],
+  "pin1_easyeda": [
+   -0.7534,
+   0.0
+  ],
+  "status": "ok"
+ },
+ {
+  "footprint": "Resistor_SMD:R_0603_1608Metric",
+  "lcsc": "C705787",
+  "easyeda_package": "R0603",
+  "pads_kicad": 2,
+  "common_numbers": 2,
+  "phi": 0,
+  "offset": 0,
+  "centre_q": [
+   0.0,
+   0.0
+  ],
+  "residual_mm": 0.0716,
+  "next_best": [
+   90,
+   1.117
+  ],
+  "pin1_kicad": [
+   -0.825,
+   0.0
+  ],
+  "pin1_easyeda": [
+   -0.7534,
+   0.0
+  ],
+  "status": "ok"
+ },
+ {
+  "footprint": "lcsc:LED_XINGLIGHT_XL-B1615OGW_1.6x1.5mm",
+  "lcsc": "C5349937",
+  "easyeda_package": "LED-SMD_4P-L1.6-W1.5-BL-A",
+  "pads_kicad": 4,
+  "common_numbers": 4,
+  "phi": 90,
+  "offset": 270,
+  "centre_q": [
+   0.0,
+   0.0
+  ],
+  "residual_mm": 0.1348,
+  "next_best": [
+   0,
+   1.241
+  ],
+  "pin1_kicad": [
+   -0.625,
+   -0.475
+  ],
+  "pin1_easyeda": [
+   -0.4249,
+   0.7501
+  ],
+  "status": "ok"
+ }
+]

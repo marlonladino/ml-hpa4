@@ -1,0 +1,9 @@
+# Python >= 3.10 (build123d). Install into ./.venv:
+#   python3.12 -m venv .venv && .venv/bin/pip install -r requirements.txt
+numpy
+pyyaml
+requests
+kiutils
+easyeda2kicad
+build123d
+pypdf

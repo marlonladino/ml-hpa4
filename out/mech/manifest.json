@@ -1,0 +1,9 @@
+{
+ "sources": {
+  "mech/enclosure.py": "81cf7496310663a7",
+  "mech/knob.py": "c34683d825e0b9c9",
+  "mech/board_model.py": "fe100186e457068d",
+  "mech/interface.yaml": "38b656e12a49a95e",
+  "out/fab/hpa4_revB.step": "dbaba9fcaa254dac"
+ }
+}

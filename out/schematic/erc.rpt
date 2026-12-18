@@ -1,0 +1,36 @@
+ERC report (2026-12-18T10:30:13, Encoding UTF8)
+Report includes: Errors, Warnings, Exclusions
+
+***** Sheet /
+
+***** Sheet /usb_power/
+
+***** Sheet /usb_hub/
+
+***** Sheet /power_rails/
+
+***** Sheet /sequencing_ui/
+
+***** Sheet /source_1/
+
+***** Sheet /source_2/
+
+***** Sheet /source_3/
+
+***** Sheet /source_4/
+
+***** Sheet /headphone_out_1/
+
+***** Sheet /headphone_out_2/
+
+***** Sheet /headphone_out_3/
+
+***** Sheet /headphone_out_4/
+
+ ** ERC messages: 0  Errors 0  Warnings 0
+
+ ** Ignored checks:
+    - Global label only appears once in the schematic
+    - Four connection points are joined together
+    - SPICE model issue
+    - Assigned footprint doesn't match footprint filters

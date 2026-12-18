@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ML-HPA4 architecture</title>
+<meta name="claude:search" content="Interactive block diagram of a four-source USB headphone DAC and amplifier. Click any IC to see its purpose, the schematic sheet it lives on and the blocks it connects to; filter the wiring by audio path, power or control. Looks like a schematic-style system architecture drawing with a parts catalogue below.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#d5dbe0,#16191c);--pan:light-dark(#ffffff,#22272b);--ink:light-dark(#0b0d0e,#eef1f3);--mut:light-dark(#4f5961,#a3adb5);
+--pw:light-dark(#d41f15,#ff6a5e);--ct:light-dark(#1450c8,#78a8ff);--sel:#e8251a;--dom:light-dark(rgba(20,80,200,.06),rgba(120,168,255,.07));--pas:light-dark(#eef1f3,#2b3136);--ln:light-dark(#b9c2c9,#3a4249)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:20px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(24px,3.5vw,48px);padding-left:max(4vw,16px,env(safe-area-inset-left,0px));padding-right:max(4vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1500px;margin:0 auto}
+h1,h2,h3{font-family:"Inter Tight",Inter,sans-serif;font-weight:700;line-height:1.05;margin:0}
+h1{font-size:clamp(32px,4.4vw,50px)}
+header p{max-width:68ch;margin:12px 0 0;color:var(--mut)}
+.figs{display:flex;flex-wrap:wrap;gap:12px 36px;margin-top:22px}
+.figs div{display:flex;flex-direction:column}
+.figs b{font:600 clamp(26px,3vw,36px)/1 "Inter Tight",sans-serif}
+.figs span{font-size:14px;color:var(--mut)}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px}
+.bar button{font:500 15px Inter,sans-serif;min-height:44px;padding:0 16px;border-radius:8px;border:1px solid var(--ln);background:var(--pan);color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;gap:8px}
+.bar button[aria-pressed=true]{background:var(--ink);color:var(--pan);border-color:var(--ink)}
+.bar button:focus-visible,.blk:focus-visible,.chip:focus-visible,tbody tr:focus-visible{outline:3px solid var(--sel);outline-offset:2px}
+.sw{width:22px;height:0;border-top:3px solid}
+.sw.a{border-color:currentColor}.sw.p{border-color:var(--pw)}.sw.c{border-color:var(--ct);border-top-style:dashed}
+.hint{font-size:14px;color:var(--mut);margin-left:auto}
+.main{display:grid;grid-template-columns:minmax(0,1fr);gap:16px}
+@media(min-width:1320px){.main{grid-template-columns:minmax(0,1fr) 360px}}
+.fig{margin:0;background:var(--pan);border-radius:10px;overflow-x:auto}
+.fig svg{display:block;width:100%;min-width:1000px;height:auto}
+figcaption{font-size:14px;color:var(--mut);padding:0 16px 14px}
+aside{background:var(--pan);border-radius:10px;padding:20px 22px;align-self:start}
+@media(min-width:1320px){aside{position:sticky;top:16px}}
+aside .k{font-size:14px;color:var(--mut);margin:0 0 6px}
+aside h2{font-size:28px}
+aside .pt{font-weight:600;margin:6px 0 0}
+aside .d{margin:14px 0 0}
+aside h3{font-size:16px;margin:20px 0 8px}
+aside ul{margin:10px 0 0;padding-left:20px}
+aside li{margin:4px 0}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{font:500 14px Inter,sans-serif;min-height:36px;padding:4px 10px;border-radius:6px;border:1px solid var(--ln);background:var(--bg);color:var(--ink);cursor:pointer;text-align:left}
+.chip i{font-style:normal;color:var(--mut)}
+/* diagram */
+svg text{font-family:Inter,sans-serif;fill:currentColor}
+.blk{cursor:pointer;transition:opacity .15s}
+.blk rect{fill:var(--pan);stroke:var(--ink);stroke-width:1.6}
+.blk.p rect{fill:var(--pas);stroke:var(--mut);stroke-dasharray:4 3}
+.blk .r{font-size:12px;fill:var(--mut)}
+.blk .p{font:700 13.5px "Inter Tight",sans-serif}
+.blk .f{font-size:12px}
+.blk:hover rect{stroke-width:2.6}
+.blk.sel rect{stroke:var(--sel);stroke-width:3.4}
+.blk.rel rect{stroke-width:2.8}
+.dim .blk:not(.sel):not(.rel){opacity:.28}
+.w{fill:none;stroke-width:1.8;transition:opacity .15s}
+.w polyline{fill:none;stroke-linejoin:round}
+.l-a polyline{stroke:var(--ink)}
+.l-p polyline{stroke:var(--pw)}
+.l-c polyline{stroke:var(--ct);stroke-dasharray:6 4}
+.w text{font-size:12px;stroke:none}
+.l-p text{fill:var(--pw)}.l-c text{fill:var(--ct)}
+.dim .w:not(.on){opacity:.15}
+.w.on polyline{stroke-width:3}
+.hide-a .l-a,.hide-p .l-p,.hide-c .l-c{opacity:.08!important}
+#ma path{fill:var(--ink)}#mp path{fill:var(--pw)}#mc path{fill:var(--ct)}
+.dom{fill:var(--dom);stroke:var(--ct);stroke-dasharray:3 4;stroke-width:1}
+.lbl{font-size:12.5px;fill:var(--mut)}
+.ttl{font:600 13px "Inter Tight",sans-serif}
+.note{font-size:12px;fill:var(--pw)}
+/* catalogue */
+.cat h2{font-size:clamp(26px,3vw,34px);margin-bottom:6px}
+.cat>p{color:var(--mut);margin:0 0 16px;max-width:70ch}
+.tw{background:var(--pan);border-radius:10px;overflow:hidden}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th{text-align:left;font-weight:600;font-size:14px;color:var(--mut);padding:12px 14px;border-bottom:1px solid var(--ln)}
+td{padding:11px 14px;border-bottom:1px solid var(--ln);vertical-align:top}
+tbody tr{cursor:pointer}
+tbody tr:hover,tbody tr.cur{background:var(--bg)}
+td:first-child{font-weight:600;white-space:normal}
+td:nth-child(2){font-family:"Inter Tight",sans-serif;font-weight:600}
+footer{font-size:14px;color:var(--mut)}
+@media(prefers-reduced-motion:reduce){.blk,.w{transition:none}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;font-weight:400;color:var(--mut)}.stack td:empty{display:none}.stack tr{border-bottom:1px solid var(--ln);padding-inline:14px}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header class="band"><div class="wrap">
+<h1>ML-HPA4 architecture</h1>
+<p>Four USB audio devices behind one hub feed four headphone outputs. The bridges live on USB bus power; every DAC, amplifier and rail lives on the separate 5 V DC input, with isolation buffers on the boundary. Click any block to see what it does and what it connects to.</p>
+<div class="figs">
+<div><b>33</b><span>ICs on 13 sheets</span></div>
+<div><b>4 → 4</b><span>USB sources → 6.35 mm outputs</span></div>
+<div><b>1.0 Vrms</b><span>max output, 31 mW into 32 Ω</span></div>
+<div><b>272 mA</b><span>USB draw vs 400 mA eFuse trip</span></div>
+</div>
+</div></header>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+<div class="bar" role="group" aria-label="Wiring layers">
+<button id="ly-all" data-l="all" aria-pressed="true">All wiring</button>
+<button id="ly-a" data-l="a" aria-pressed="false"><span class="sw a"></span>Audio &amp; data</button>
+<button id="ly-p" data-l="p" aria-pressed="false"><span class="sw p"></span>Power</button>
+<button id="ly-c" data-l="c" aria-pressed="false"><span class="sw c"></span>Control &amp; mute</button>
+<span class="hint">Solid boxes are ICs; dashed boxes are connectors, controls and discretes.</span>
+</div>
+<div class="main">
+<figure class="fig">
+<svg id="dg" viewBox="0 0 1290 790" role="img" aria-label="Block diagram: USB-C to ESD, eFuse and hub; hub to four PCM2706C bridges; each bridge through an isolation buffer to a PCM5102A DAC and OPA1612 buffer; source toggles, pots and OPA1622 drivers to four jacks; aux 5 V through TPS2121 to four rail regulators; SSPND logic and supervisors generate RAIL_EN and AMP_EN."></svg>
+<figcaption>Rev B schematic (Gate 3 passed). Source 1 feeds output 1 directly and is selectable on outputs 2–4; toggle centre position mutes.</figcaption>
+</figure>
+<aside id="info" aria-live="polite">
+<p class="k" id="i-k">Overview · 13 sheets</p>
+<h2 id="i-t">Select a block</h2>
+<p class="pt" id="i-p">Each IC shows its purpose, key numbers and what it connects to.</p>
+<p class="d" id="i-d">Audio flows left to right: hub → bridge → isolation buffer → DAC → buffer → toggle → pot → driver → jack. Power and the mute sequence run along the bottom.</p>
+<ul id="i-x"></ul>
+<h3 id="i-h">Start with</h3>
+<div class="chips" id="i-r"><button class="chip" data-id="u16">U16 <i>CH334F · hub</i></button><button class="chip" data-id="br1">U101 <i>PCM2706C · bridge</i></button><button class="chip" data-id="dac1">U102 <i>PCM5102A · DAC</i></button><button class="chip" data-id="drv1">U501 <i>OPA1622 · driver</i></button><button class="chip" data-id="u15">U15 <i>TPS3808 · mute timing</i></button></div>
+</aside>
+</div>
+</div></section>
+
+<section class="band cat" style="padding-top:0"><div class="wrap">
+<h2>Every IC and what it is for</h2>
+<p>Grouped where the same part repeats per source or per output. Select a row to find it in the diagram.</p>
+<div class="tw"><table class="stack">
+<thead><tr><th>Ref</th><th>Part</th><th>Purpose</th><th>Sheet</th></tr></thead>
+<tbody id="cat"></tbody>
+</table></div>
+</div></section>
+
+<footer class="band" style="padding-top:0"><div class="wrap">Built from hw/*.kicad_sch, parts/bom_master.csv and docs/architecture.md (rev B, ADR-008). Discretes other than the LED driver and SSPND diodes are left out.</div></footer>
+
+<script>
+{
+const B=[],W=[];
+const add=o=>B.push(o);
+// ---- USB input + hub
+add({id:'j1',k:'p',x:20,y:100,w:110,h:96,r:'J1',p:'USB-C',f:"rear 'USB'",sh:'usb_power',
+ s:'Upstream USB port: data plus bus power for the hub and bridges.',
+ d:'Rear USB-C receptacle to the computer. Carries the D+/D− pair (90 Ω) and VBUS. CC1/CC2 have 5.1 kΩ pull-downs so a USB-C host treats it as a sink.'});
+add({id:'u1',k:'ic',x:160,y:95,w:110,h:46,r:'U1',p:'USBLC6-2SC6',f:'ESD',sh:'usb_power',
+ s:'ESD clamp on the upstream D+/D− and VBUS.',
+ d:'ST USB 2.0 ESD array. Clamps electrostatic discharge on the upstream D+/D− lines and VBUS right at the connector, before anything reaches the hub (R6.3).',
+ x2:['Genuine ST part chosen over a clone']});
+add({id:'u2',k:'ic',x:160,y:165,w:110,h:46,r:'U2',p:'TPS2553',f:'eFuse',sh:'usb_power',
+ s:'eFuse: limits everything drawn from the host to ≤ 500 mA.',
+ d:'Current-limited power switch on USB VBUS (after ferrite FB1 and TVS D1). All USB current flows through it; its output is V_USB, which powers only the hub and the bridges.',
+ x2:['RILIM 59.0 kΩ 0.1 %: trip 400 / 446 / 498 mA (min / typ / max)','Budget: hub + 4 bridges + LED = 272 mA','Suspend: 2.74 mA against the 3.0 mA limit']});
+add({id:'u16',k:'ic',x:300,y:70,w:130,h:110,r:'U16',p:'CH334F',f:'4-port hub · Y2',sh:'usb_hub',
+ s:'USB 2.0 hub: one host port in, one full-speed port per bridge.',
+ d:'WCH 4-port USB 2.0 hub with multiple transaction translators (MTT). Each of the four isochronous 12 Mbit/s audio streams gets its own TT, which avoids the "not enough bandwidth" refusal some Linux xHCI hosts give single-TT hubs (risk K9). Ganged PWREN# turns on bridge power through U18 once the hub is configured.',
+ x2:['12 MHz crystal Y2','About 25 mA with four full-speed devices; 0.4 mA in suspend','Fixed port order so the four "USB Audio DAC" devices enumerate the same way every time']});
+add({id:'u17',k:'ic',x:300,y:200,w:130,h:46,r:'U17',p:'TPS7A2033',f:'3V3_HUB',sh:'usb_hub',
+ s:'3.3 V LDO for the hub core.',
+ d:'Feeds the CH334F V5/VDD33 pins in "no internal LDO" mode. Needed because V_USB can sag below the 4.5 V the hub\'s own regulator needs.'});
+add({id:'u18',k:'ic',x:300,y:270,w:130,h:46,r:'U18',p:'TPS2552',f:'bridge power',sh:'usb_hub',
+ s:'Switches V_USB to the four bridges after hub configuration.',
+ d:'Second current-limited switch (same family as U2), active-low EN driven by the hub\'s PWREN#. The bridges stay unpowered until the hub is configured, keeping enumeration current inside the USB budget (ADR-008, R5.3). Output rail V_BR.',
+ x2:['RILIM 82 kΩ','Each bridge draws ≤ 46 mA']});
+// ---- 4 sources
+const SRC1=[];
+for(let n=1;n<=4;n++){
+ const y=40+(n-1)*100,h=76,sh='source_'+n,o=n+4;
+ add({id:'br'+n,g:'br',k:'ic',x:465,y,w:115,h,r:'U'+n+'01',p:'PCM2706C',f:'USB → I²S',sh,
+  s:'USB Audio Class 1 device: turns a USB stream into I²S.',
+  d:'Driverless UAC1 audio device (16-bit, 32 / 44.1 / 48 kHz). Recovers the audio clock from USB with its SpAct PLL and outputs I²S SCK, BCK, LRCK and DATA. Its SSPND pin goes high when its USB link is active, which is what wakes the analog rails.',
+  x2:['12 MHz crystal Y'+n+'01, within 5 mm','Powered from V_BR (USB domain)','Thin stock: 4 per unit, 195 at LCSC; buy first (K7)']});
+ add({id:'iso'+n,g:'iso',k:'ic',x:610,y,w:95,h,r:'U'+n+'04',p:'74LVC125A',f:'I²S isolation',sh,
+  s:'Carries I²S across the USB → aux power boundary.',
+  d:'Nexperia quad 3-state buffer powered from 3V3_D (aux side). Guaranteed IOFF ≤ 10 µA at VCC = 0, so a powered bridge cannot back-power the unpowered DAC domain through the I²S pins, and vice versa (G2B-02).',
+  x2:['33 Ω series resistors at the bridge outputs','5.5 V-tolerant inputs']});
+ add({id:'dac'+n,g:'dac',k:'ic',x:725,y,w:100,h,r:'U'+n+'02',p:'PCM5102A',f:'DAC',sh,
+  s:'Stereo DAC: I²S to a 2.1 Vrms ground-centred analog signal.',
+  d:'32-bit stereo DAC with an internal charge pump, so the output is centred on ground and needs no coupling caps. Takes SCK straight from the bridge. Mutes itself when its bridge\'s clocks stop, so an idle source stays silent; XSMT = AMP_EN gives a soft un-mute ramp.',
+  x2:['Followed by a 2-resistor attenuator: × 0.476 (−6.4 dB) to 1.0 Vrms','About 112 dB DNR: the noise floor of the whole chain','DVDD from 3V3_D, AVDD/CPVDD from 3V3_A']});
+ add({id:'buf'+n,g:'buf',k:'ic',x:845,y,w:90,h,r:'U'+n+'03',p:'OPA1612',f:'buffer',sh,
+  s:'Unity-gain buffer between the attenuator and the volume pots.',
+  d:n===1?'Low-noise dual op amp, non-inverting, gain 1. Buffer 1 is source 1, which can drive all four outputs at once: four 10 kΩ pots in parallel is a 2.5 kΩ load. It isolates the attenuator and DAC from that load and keeps the outputs from interacting.':'Low-noise dual op amp, non-inverting, gain 1. Drives source '+n+' into output '+n+'\'s toggle; isolates the attenuator from the pot.',
+  x2:['22 Ω isolation resistors at the outputs','Runs on +4.2 V / −3.9 V']});
+ const mid=y+38;
+ if(n>1) add({id:'sw'+n,k:'p',x:955,y:mid-24,w:60,h:48,r:'SW'+o+'01',f:'source',sh:'headphone_out_'+n,
+  s:'On-Off-On toggle: source 1 / mute / source '+n+'.',
+  d:'Right-angle DPDT sub-miniature toggle with gold contacts, placed before the pot. Up = source 1, centre = mute, down = source '+n+' (R3.7).'});
+ add({id:'pot'+n,k:'p',x:1033,y:mid-24,w:62,h:48,r:'RV'+o+'01',f:'volume',sh:'headphone_out_'+n,
+  s:'Dual-gang 10 kΩ log volume pot.',
+  d:'Alps RK09712200HA. Sits before the driver so the driver stays at a fixed, low gain. Thin stock (133): buy early.'});
+ add({id:'drv'+n,g:'drv',k:'ic',x:1113,y,w:96,h,r:'U'+o+'01',p:'OPA1622',f:'HP driver',sh:'headphone_out_'+n,
+  s:'Headphone driver: one stereo output into 16–300 Ω.',
+  d:'High-current audio op amp at unity gain, direct-coupled to the jack (no series R, no coupling cap), so output impedance is well under 1 Ω. Its EN pin (AMP_EN) gives reduced-pop shutdown; outputs are short-circuit protected and stable into more than 600 pF of cable.',
+  x2:['1.0 Vrms max: 31 mW into 32 Ω, 3.3 mW into 300 Ω','DC offset worst case 4.7 mV','Thermal pad to V−']});
+ add({id:'jk'+n,k:'p',x:1222,y:mid-22,w:50,h:44,r:'J'+o+'01',f:'6.35',sh:'headphone_out_'+n,
+  s:'6.35 mm stereo headphone jack.',
+  d:'Neutrik NMJ6HCD2. The sleeve returns straight to the ground plane under its own driver through several vias; contact resistance sets the crosstalk floor (K4).'});
+ // wiring per source
+ const py=85+20*(n-1),xt=433+5*n;
+ W.push({l:'a',n:'USB FS port '+n,c:['u16','br'+n],s:[`430,${py} ${xt},${py} ${xt},${mid} 465,${mid}`]});
+ W.push({l:'a',n:'I²S',c:['br'+n,'iso'+n],s:[`580,${mid} 610,${mid}`],t:'I²S',tx:595,ty:mid-6});
+ W.push({l:'a',n:'I²S',c:['iso'+n,'dac'+n],s:[`705,${mid} 725,${mid}`]});
+ W.push({l:'a',n:'1.0 Vrms (attenuated)',c:['dac'+n,'buf'+n],s:[`825,${mid} 845,${mid}`]});
+ if(n===1) W.push({l:'a',n:'SRC1',c:['buf1','pot1'],s:[`935,${mid} 1033,${mid}`],t:'SRC1',tx:990,ty:mid-6});
+ else{
+  W.push({l:'a',n:'SRC'+n,c:['buf'+n,'sw'+n],s:[`935,${mid+12} 955,${mid+12}`]});
+  W.push({l:'a',n:'SRC'+n+' or SRC1',c:['sw'+n,'pot'+n],s:[`1015,${mid} 1033,${mid}`]});
+  SRC1.push(`943,${mid-12} 955,${mid-12}`);
+ }
+ W.push({l:'a',n:'wiper',c:['pot'+n,'drv'+n],s:[`1095,${mid} 1113,${mid}`]});
+ W.push({l:'a',n:'L/R out',c:['drv'+n,'jk'+n],s:[`1209,${mid} 1222,${mid}`]});
+}
+W.push({l:'a',n:'SRC1 to toggles',c:['buf1','sw2','sw3','sw4'],s:['!943,78 943,366',...SRC1]});
+// ---- aux power + rails
+add({id:'j2',k:'p',x:20,y:575,w:110,h:60,r:'J2',p:'USB-C',f:"rear '5V DC'",sh:'usb_power',
+ s:'Power-only input that runs all audio circuitry.',
+ d:'Second rear USB-C, power only (D+/D− not connected), for a ≥ 2 A adapter. Required for audio: the analog side runs only from here, so the USB budget is never the limit on output level (ADR-007/008).'});
+add({id:'u3',k:'ic',x:160,y:575,w:110,h:60,r:'U3',p:'TPS2121',f:'aux protect',sh:'usb_power',
+ s:'Over-voltage and current-limit front end for the 5 V DC input.',
+ d:'TI power mux used single-input (IN2 grounded) purely for its protection: cuts off above ≈ 5.6 V and limits current to ≥ 1 A. Output is V_SYS, which feeds all four rail regulators. Ferrite FB2 and TVS D2 sit ahead of it.',
+ x2:['Aux worst case 441 mA (all 8 channels full scale into 32 Ω); idle 216 mA']});
+const rails=[['u6','U6','TPS7A2033','3V3_D','Digital 3.3 V for DAC DVDD, the I²S isolation buffers, U19, the supervisors and LED logic. Always on whenever the 5 V DC input is present, so the isolation buffers are powered before any I²S arrives.'],
+ ['u7','U7','TPS7A2033','3V3_A','Analog 3.3 V for the four DACs\' AVDD and charge-pump CPVDD. Enabled by RAIL_EN, so it is off when no source has an active USB link.'],
+ ['u4','U4','TPS7A2042','+4.2 V','Positive analog rail for the four OPA1612 buffers and four OPA1622 drivers. Enabled by RAIL_EN. Rails of ±4 V keep fault dissipation low when a plug shorts the outputs.'],
+ ['u5','U5','LM27761','−3.9 V','Inverting charge pump (2 MHz) with a built-in post-LDO (≈ 20 µVrms noise) for the negative analog rail. Enabled by RAIL_EN. Placed mid-board, away from the pots and inputs (K5).']];
+rails.forEach(([id,r,p,f,d],i)=>add({id,k:'ic',x:320+135*i,y:520,w:115,h:60,r,p,f,sh:'power_rails',s:(id==='u5'?'Charge pump + LDO: ':'LDO: ')+f+' rail.',d,
+ x2:id==='u5'?['Rated 250 mA; 16 Ω on all 8 channels at full scale needs 280 mA (informative case, K2b)']:undefined}));
+// ---- sequencing
+const seq=[['d45','ic','D4 D5','BAT54C','SSPND OR','Diode-OR of the four SSPND pins.','Two dual Schottky diodes combine the four bridges\' SSPND outputs into SSPND_ANY: high when any source has an active USB link.'],
+ ['u19','ic','U19','SN74LVC1G17','RAIL_EN','Push-pull Schmitt buffer that drives RAIL_EN.','Buffers SSPND_ANY into RAIL_EN, powered from 3V3_D. Push-pull means RAIL_EN is firmly low with no host (fixes G3-01); its IOFF means SSPND_ANY cannot back-power 3V3_D when the 5 V DC input is off.'],
+ ['u15','ic','U15','TPS3808','aux supervisor','Releases AMP_EN 300 ms after the rails are up.','Voltage supervisor sensing V_SYS (aux loss), manual-reset input = RAIL_EN. Holds AMP_EN low until RAIL_EN has been high for 300 ms, and drops it immediately on aux loss or RAIL_EN low (mute in ≈ 0.53 ms).'],
+ ['u20','ic','U20','TPS3808','USB supervisor','Mutes the outputs the moment USB is unplugged.','Second supervisor, sensing V_USB at 3.83 V. Its open-drain RESET is wired with U15\'s onto AMP_EN, so pulling the USB cable mutes the drivers in ≈ 0.47 ms, while the rails are still up.'],
+ ['led','p','Q1–Q3, D3','AO3400A + LED','status LED','Drives the two-colour status LED.','Three logic-level MOSFETs drive the common-anode LED D3 (XL-B1615OGW). Green = USB link active and outputs enabled; amber = USB link active but no 5 V DC (outputs muted); off = no host or suspended. Q3 inhibits amber whenever 3V3_D is up.']];
+seq.forEach(([id,k,r,p,f,s,d],i)=>add({id,k,x:320+135*i,y:660,w:i===4?130:115,h:60,r,p,f,sh:'sequencing_ui',s,d,g:id==='led'?undefined:undefined}));
+// ---- remaining wiring
+W.push({l:'a',n:'D+/D−',c:['j1','u1'],s:['130,118 160,118']});
+W.push({l:'a',n:'D+/D− (upstream)',c:['u1','u16'],s:['270,118 300,118']});
+W.push({l:'p',n:'VBUS',c:['j1','u2'],s:['130,188 160,188']});
+W.push({l:'p',n:'V_USB',c:['u2','u17','u18'],s:['!270,188 285,188 285,293 300,293','285,223 300,223'],t:'V_USB',tx:280,ty:262,ta:'end'});
+W.push({l:'p',n:'3V3_HUB',c:['u17','u16'],s:['365,200 365,180']});
+W.push({l:'p',n:'V_BR',c:['u18','br1','br2','br3','br4'],s:['!430,293 460,293','!460,104 460,404','460,104 465,104','460,204 465,204','460,304 465,304','460,404 465,404'],t:'V_BR',tx:430,ty:335,ta:'end'});
+W.push({l:'p',n:'5 V DC',c:['j2','u3'],s:['130,605 160,605']});
+W.push({l:'p',n:'V_SYS',c:['u3','u6','u7','u4','u5'],s:['!270,605 295,605 295,505 782,505','377,505 377,520','512,505 512,520','647,505 647,520','782,505 782,520'],t:'V_SYS',tx:302,ty:498});
+W.push({l:'c',n:'SSPND ×4',c:['br1','br2','br3','br4','d45'],s:['480,416 480,440 445,440 445,645 377,645 377,660'],t:'SSPND ×4',tx:488,ty:436});
+W.push({l:'c',n:'SSPND_ANY',c:['d45','u19'],s:['435,690 455,690']});
+W.push({l:'c',n:'RAIL_EN',c:['u19','u15','u7','u4','u5'],s:['570,690 590,690','512,660 512,580','!512,630 782,630','647,630 647,580','782,630 782,580'],t:'RAIL_EN',tx:580,ty:624});
+W.push({l:'c',n:'AMP_EN',c:['u15','u20','led','drv1','drv2','drv3','drv4','dac1','dac2','dac3','dac4'],s:['!647,720 647,745','!782,720 782,745','!647,745 1104,745 1104,106','925,745 925,720','1104,106 1113,106','1104,206 1113,206','1104,306 1113,306','1104,406 1113,406'],t:'AMP_EN → driver EN, DAC XSMT, LED',tx:950,ty:765,ta:'middle'});
+
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const byId=Object.fromEntries(B.map(b=>[b.id,b]));
+const svg=document.getElementById('dg');
+const mk=(id)=>`<marker id="${id}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z"/></marker>`;
+let h=`<defs>${mk('ma')}${mk('mp')}${mk('mc')}</defs>`;
+h+=`<rect class="dom" x="142" y="14" width="455" height="440" rx="10"/><text class="lbl" x="152" y="446">USB bus-powered domain</text><text class="lbl" x="606" y="446">5 V DC domain →</text>`;
+for(let n=1;n<=4;n++){const y=40+(n-1)*100;h+=`<text class="ttl" x="465" y="${y-8}">Source ${n}</text><text class="ttl" x="1113" y="${y-8}">Output ${n}${n===1?' · source 1':' · source 1 / '+n}</text>`}
+h+=`<text class="lbl" x="447" y="60" text-anchor="middle">USB FS</text>`;
+h+=`<text class="note" x="880" y="532">3V3_D → DAC DVDD, I²S buffers, logic</text><text class="note" x="880" y="550">3V3_A → DAC AVDD + CPVDD</text><text class="note" x="880" y="568">±4 V → OPA1612 ×4, OPA1622 ×4</text>`;
+W.forEach((w,i)=>{
+ h+=`<g class="w l-${w.l}" data-i="${i}">`+w.s.map(s=>{const na=s[0]==='!';return `<polyline points="${na?s.slice(1):s}"${na?'':` marker-end="url(#m${w.l})"`}/>`}).join('')+
+ (w.t?`<text x="${w.tx}" y="${w.ty}" text-anchor="${w.ta||'start'}">${esc(w.t)}</text>`:'')+'</g>';
+});
+B.forEach(b=>{
+ const L=(b.h>=56?[['r',b.r],['p',b.p],['f',b.f]]:[['r',b.r],['f',b.f]]).filter(x=>x[1]);
+ const y0=b.y+b.h/2-(L.length-1)*15/2;
+ h+=`<g class="blk ${b.k}" id="b-${b.id}" data-id="${b.id}" tabindex="0" role="button" aria-label="${esc(b.r+' '+(b.p||'')+': '+b.s)}"><title>${esc(b.r+' '+(b.p||'')+' — '+b.s)}</title><rect x="${b.x}" y="${b.y}" width="${b.w}" height="${b.h}" rx="6"/>`+
+  L.map(([c,t],i)=>`<text class="${c}" x="${b.x+b.w/2}" y="${y0+i*15}" text-anchor="middle" dominant-baseline="middle">${esc(t)}</text>`).join('')+'</g>';
+});
+svg.innerHTML=h;
+
+// catalogue
+const groups=[];const seen={};
+B.filter(b=>b.k==='ic').forEach(b=>{const key=b.g||b.id;if(!seen[key]){seen[key]={ids:[],b};groups.push(seen[key])}seen[key].ids.push(b.id)});
+const sheetOf=g=>{const s=[...new Set(g.ids.map(i=>byId[i].sh))];return s.length>1?s[0].replace(/_\d$/,'_1 … _'+s.length):s[0]};
+const tb=document.getElementById('cat');
+tb.innerHTML=groups.map((g,i)=>`<tr tabindex="0" data-id="${g.ids[0]}" id="row-${g.ids[0]}"><td>${esc(g.ids.map(i=>byId[i].r).join(' '))}</td><td>${esc(g.b.p)}</td><td>${esc(g.b.s)}</td><td>${esc(sheetOf(g))}</td></tr>`).join('');
+
+// selection
+const $=id=>document.getElementById(id);
+const wEls=[...svg.querySelectorAll('.w')];
+function select(id,scroll){
+ const b=byId[id];if(!b)return;
+ svg.classList.add('dim');
+ svg.querySelectorAll('.blk').forEach(e=>e.classList.remove('sel','rel'));
+ const rel=new Map();
+ wEls.forEach(e=>{const w=W[+e.dataset.i];const on=w.c.includes(id);e.classList.toggle('on',on);if(on)w.c.forEach(c=>{if(c!==id&&!rel.has(c))rel.set(c,w.n)})});
+ $('b-'+id).classList.add('sel');
+ rel.forEach((n,c)=>$('b-'+c).classList.add('rel'));
+ $('i-k').textContent=(b.k==='ic'?'IC':'Part')+' · sheet '+b.sh;
+ $('i-t').textContent=b.r;$('i-h').textContent='Connects to';
+ $('i-p').textContent=(b.p?b.p+' — ':'')+b.s;
+ $('i-d').textContent=b.d;
+ $('i-x').innerHTML=(b.x2||[]).map(x=>`<li>${esc(x)}</li>`).join('');
+ $('i-r').innerHTML=[...rel].map(([c,n])=>`<button class="chip" data-id="${c}">${esc(byId[c].r)} <i>${esc(byId[c].p||byId[c].f)} · ${esc(n)}</i></button>`).join('')||'<span>—</span>';
+ tb.querySelectorAll('tr').forEach(r=>r.classList.remove('cur'));
+ const grp=groups.find(g=>g.ids.includes(id));
+ if(grp)$('row-'+grp.ids[0]).classList.add('cur');
+ if(scroll){const f=svg.closest('figure');f.scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
+  const sx=b.x/1290*svg.clientWidth-f.clientWidth/2;f.scrollLeft=Math.max(0,sx)}
+}
+svg.addEventListener('click',e=>{const g=e.target.closest('.blk');if(g)select(g.dataset.id);else{svg.classList.remove('dim');svg.querySelectorAll('.blk').forEach(x=>x.classList.remove('sel','rel'));wEls.forEach(x=>x.classList.remove('on'))}});
+svg.addEventListener('keydown',e=>{const g=e.target.closest('.blk');if(g&&(e.key==='Enter'||e.key===' ')){e.preventDefault();select(g.dataset.id)}});
+$('i-r').addEventListener('click',e=>{const c=e.target.closest('.chip');if(c)select(c.dataset.id)});
+tb.addEventListener('click',e=>{const r=e.target.closest('tr');if(r)select(r.dataset.id,true)});
+tb.addEventListener('keydown',e=>{const r=e.target.closest('tr');if(r&&(e.key==='Enter'||e.key===' ')){e.preventDefault();select(r.dataset.id,true)}});
+// layers
+const btns=[...document.querySelectorAll('.bar button')];
+btns.forEach(bt=>bt.addEventListener('click',()=>{
+ const l=bt.dataset.l;btns.forEach(x=>x.setAttribute('aria-pressed',String(x===bt)));
+ svg.classList.remove('hide-a','hide-p','hide-c');
+ if(l!=='all')['a','p','c'].filter(x=>x!==l).forEach(x=>svg.classList.add('hide-'+x));
+ try{localStorage.setItem('hpa4-layer',l)}catch(_){}
+}));
+try{const l=localStorage.getItem('hpa4-layer');const bt=btns.find(x=>x.dataset.l===l);if(bt)bt.click()}catch(_){}
+}
+</script>
+</body>
+</html>

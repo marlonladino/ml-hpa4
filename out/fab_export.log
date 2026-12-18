@@ -1,0 +1,138 @@
+
+=== clean out/fab (keeps the EasyEDA pad cache, the hand-written ORDER_NOTES.md and the live stock_check.md)
+
+=== board facts (read-only dump)
+fab_board_dump: 350 footprints, 1331 vias, 1429 holes -> out/fab/work/board.json
+
+=== plot copy without the JLC order-number marker
+order-number marker blocks removed: 0 (expected 0 since 2026-12-15)
+
+=== Gerbers + Excellon
+board has no order-number marker: every layer identical to the original board's plot
+hpa4-B_Cu.gbl
+hpa4-B_Mask.gbs
+hpa4-B_Paste.gbp
+hpa4-B_Silkscreen.gbo
+hpa4-Edge_Cuts.gm1
+hpa4-F_Cu.gtl
+hpa4-F_Mask.gts
+hpa4-F_Paste.gtp
+hpa4-F_Silkscreen.gto
+hpa4-In1_Cu.g1
+hpa4-In2_Cu.g2
+hpa4-NPTH.drl
+hpa4-PTH.drl
+Archive:  out/fab/hpa4_revB_gerbers.zip
+  Length      Date    Time    Name
+---------  ---------- -----   ----
+   526421  12-18-2026 10:53   hpa4-B_Cu.gbl
+     3618  12-18-2026 10:53   hpa4-B_Mask.gbs
+      449  12-18-2026 10:53   hpa4-B_Paste.gbp
+    65016  12-18-2026 10:53   hpa4-B_Silkscreen.gbo
+      997  12-18-2026 10:53   hpa4-Edge_Cuts.gm1
+  1125927  12-18-2026 10:53   hpa4-F_Cu.gtl
+    44402  12-18-2026 10:53   hpa4-F_Mask.gts
+    38700  12-18-2026 10:53   hpa4-F_Paste.gtp
+   608619  12-18-2026 10:53   hpa4-F_Silkscreen.gto
+   503960  12-18-2026 10:53   hpa4-In1_Cu.g1
+  2010157  12-18-2026 10:53   hpa4-In2_Cu.g2
+      512  12-18-2026 10:53   hpa4-NPTH.drl
+    21782  12-18-2026 10:53   hpa4-PTH.drl
+---------                     -------
+  4950560                     13 files
+
+=== JLC rotation check against each part's EasyEDA footprint
+jlc_rotation_verify: PASS (47 pairs)
+
+=== JLC BOM / CPL / hand-assembly list
+make_jlc_assembly: JLC 294 parts in 47 lines (23 Extended), CPL 294 rows, hand 11 parts, not assembled 45 (TP/H)
+make_jlc_assembly: PASS (BOM == CPL designators, board == bom_master, kicad-cli pos agrees)
+
+=== cost estimate (live prices from parts/stock_check.json; run scripts/stock_check.py first to refresh)
+| **total, Economic PCBA** | **631.34** | **1912.95** | |
+
+=== pot spacer board (1.0 mm FR4, no copper)
+spacer_spec: PASS (6 holes d 1.3, outline [-3.5, 3.5] x [1.0, 8.5], matches the pot pads of RV501, RV601, RV701, RV801)
+make_spacer_pcb: 6 x NPTH d 1.3 in 7.00 x 7.50 mm -> out/fab/work/spacer/hpa4_pot_spacer.kicad_pcb
+spacer NPTH hits: 6
+
+=== schematic PDF, STEP, renders
+Fontconfig error: Cannot load default config file: No such file: (null)
+STEP written; models missing (known): + 4 VRML-only pot spacers
+
+=== checks on the Gerbers / drill files (N18)
+# Fabrication file checks (scripts/check_fab.py, parsed from out/fab/gerbers)
+
+Edge.Cuts extent (incl. line width): 150.05 x 94.05 mm
+
+## N18: thermal-pad (EP) vias
+
+- EP vias on the board (front untented, back tented): **27**
+- EP vias touching a B.Mask opening in `hpa4-B_Mask.gbs`: **0** (must be 0: tented)
+- EP vias inside the top EP pad's own mask opening (expected by design, exposed in the pad): 27
+- Other vias touching any mask opening: 24 (each one a via of the same net touching that pad's copper, exposed in the pad's own opening):
+  - (158.7, 197.5) GND F.Mask: pad J601.S (GND)
+  - (158.7, 197.5) GND B.Mask: pad J601.S (GND)
+  - (238.95, 113.2) GND F.Mask: pad J2.SH (GND)
+  - (238.95, 113.2) GND B.Mask: pad J2.SH (GND)
+  - (178.95, 113.2) GND F.Mask: pad J1.SH (GND)
+  - (178.95, 113.2) GND B.Mask: pad J1.SH (GND)
+  - (231.0, 113.2) GND F.Mask: pad J2.SH (GND)
+  - (231.0, 113.2) GND B.Mask: pad J2.SH (GND)
+  - (212.5, 197.5) GND F.Mask: pad SW801.7 (GND)
+  - (212.5, 197.5) GND B.Mask: pad SW801.7 (GND)
+  - (207.5, 197.5) GND F.Mask: pad SW801.8 (GND)
+  - (207.5, 197.5) GND B.Mask: pad SW801.8 (GND)
+  - (202.5, 193.7) GND F.Mask: pad RV701.B2 (GND)
+  - (202.5, 193.7) GND B.Mask: pad RV701.B2 (GND)
+  - (132.5, 197.5) GND F.Mask: pad SW601.8 (GND)
+  - (132.5, 197.5) GND B.Mask: pad SW601.8 (GND)
+  - (127.5, 193.7) GND F.Mask: pad RV501.B2 (GND)
+  - (127.5, 193.7) GND B.Mask: pad RV501.B2 (GND)
+  - (137.5, 197.5) GND F.Mask: pad SW601.7 (GND)
+  - (137.5, 197.5) GND B.Mask: pad SW601.7 (GND)
+  - (171.0, 113.2) GND F.Mask: pad J1.SH (GND)
+  - (171.0, 113.2) GND B.Mask: pad J1.SH (GND)
+  - (233.7, 197.5) GND F.Mask: pad J801.S (GND)
+  - (233.7, 197.5) GND B.Mask: pad J801.S (GND)
+
+| EP part | EP pad | vias | F.Paste windows | paste / pad area | min window-to-drill (mm, >= 0.075) |
+|---|---|---|---|---|---|
+| U15 | 7 | 2 | 2 | 42.2 % | 0.075 |
+| U601 | 11 | 4 | 3 | 52.8 % | 0.075 |
+| U16 | 25 | 5 | 6 | 53.1 % | 0.075 |
+| U5 | 9 | 2 | 1 | 36.1 % | 0.075 |
+| U20 | 7 | 2 | 2 | 42.2 % | 0.075 |
+| U501 | 11 | 4 | 3 | 52.8 % | 0.075 |
+| U701 | 11 | 4 | 3 | 52.8 % | 0.075 |
+| U801 | 11 | 4 | 3 | 52.8 % | 0.075 |
+
+## Drill files vs board
+
+| hole dia (mm) | plated | slot | board | drill files |
+|---|---|---|---|---|
+| 0.3 | PTH |  | 1331 | 1331 |
+| 0.6 | PTH | yes | 8 | 8 |
+| 0.65 | NPTH |  | 4 | 4 |
+| 1.0 | PTH |  | 2 | 2 |
+| 1.1 | PTH |  | 56 | 56 |
+| 1.4 | PTH |  | 24 | 24 |
+| 3.2 | NPTH |  | 4 | 4 |
+
+Total: board 1429, drill files 1429
+
+Renders (looked at): `out/fab/gerber_png/composite_top.png`, `composite_bottom.png` (bottom seen from below), one PNG per Gerber layer, `n18_ep_detail.png` (per EP part: F.Paste over F.Cu and B.Mask over B.Cu; red = via drill, orange = via copper).
+
+**Result: PASS**
+
+=== final literal DRC and check_routing on hw/hpa4.kicad_pcb
+Fontconfig error: Cannot load default config file: No such file: (null)
+Found 0 violations
+Found 0 unconnected items
+Found 0 schematic parity issues
+Saved DRC Report to out/fab/drc_final.json
+  vias at power layer changes: {'V_USB (164.35, 138.6)': 2, 'V_USB (188.7, 107.75)': 1, 'V_USB (167.5, 113.1)': 1, 'V_POS (234.85, 151.45)': 2, 'V_POS (234.3, 172.0)': 2, 'V_POS (236.65, 149.65)': 2, 'V_POS (234.3, 182.45)': 2, 'V_SYS (240.05, 131.449999)': 4, 'V_SYS (241.85, 133.25)': 4, 'VBUS_J1 (177.4, 114.77)': 1, 'VBUS_J1 (175.0, 115.15)': 1, 'VBUS_J1 (172.1, 114.9)': 2, 'V_AUX band at FB2.2': 4, 'V_AUX band at C3.1': 4}
+  footprints compared pad by pad: 350; signal vias checked for a GND via <= 1 mm: 64 (audio vias without one, reported: 19, worst 4.22 mm)
+check_routing: PASS
+
+=== export_fab: PASS (board SHA-256 613bae8c9cbcd2c9e55de818c98ef4ba2c6ec128bbb2ed27f718fe64c6d5e508 unchanged)

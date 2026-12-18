@@ -1,0 +1,358 @@
+# ML-HPA4 mechanical interface: the single source of truth shared by pcb-layout and enclosure-designer.
+# Status: rev 5, 2026-12-15 (enclosure height 80 -> 65, user). Rev 4 2026-12-15 (Phase 6 enclosure, Gate 6 round 1 fixes). Rev 3 2026-12-14 (placement checkpoint: pot spacer + jack pin trim, user decision). Rev 1 = Phase 4 start. Items marked DECISION need the user's answer
+# before placement is frozen (see `decisions:` at the end). Units: mm, degrees.
+#
+# Source tags used in every `why:`
+#   [DS-ALPS]  Alps Alpine RK097 catalog (Update 2510), drawing No.2 = RK09712200HA, p.2
+#              https://tech.alpsalpine.com/cms.media/product_catalog_rv_01_rk097_en_d953249ce7.pdf
+#   [DS-NTK]   Neutrik drawing ST-NMJ6HCD2 (released 26.02.2021), 1 sheet
+#              https://www.neutrik.com/media/8582/download/st-nmj6hcd2.PDF?v=3
+#   [DS-DW]    Dailywell 2M series catalog pp.24-29 (LCSC datasheet for C545196); p.25 DPDT pole option,
+#              p.26 actuator T2 / bushing B1, p.27 M6 DPDT right-angle drawing, p.29 panel cut-out and hardware
+#              https://datasheet.lcsc.com/datasheet/pdf/1d0923b56d16c9dc4ebd781e04e66fe9.pdf
+#   [FP]       footprint actually used (hw/libs/lcsc/*.kicad_mod or KiCad 10 stock), cross-checked to the DS
+#   [HRO-FP]   KiCad 10 stock USB_C_Receptacle_HRO_TYPE-C-31-M-12 (F.Fab body 8.94 x 7.30). The HRO datasheet
+#              (krhro.com) returned HTTP 403 on 2026-12-14.
+#   [DS-HRO]   HRO TYPE-C-31-M-12 drawing (rev A 2020-12-08) as served by LCSC for C165948, read 2026-12-15:
+#              https://datasheet.lcsc.com/datasheet/pdf/9e56b777c022540fcce7c7f67825f55e.pdf  (height 3.26 above the PCB,
+#              width 8.94, opening 8.34 x 2.56) -> height VERIFIED rev 4
+#   [INS]      ruthex RX-M3x5.7 heat-set insert data (hole Ø4.0, L 5.7, min wall 1.6), via the 3DJake listing
+#              https://www.3djake.com/ruthex/threaded-insert-m3-100-pieces (cited by design-reviewer Gate 6)
+#   [REQ]      docs/requirements.md      [ARCH] docs/architecture.md     [PB] docs/power_budget.md
+#   [ASSUME]   engineering assumption, to be checked on a sample / at Phase 6 fit check
+#   [CALC]     arithmetic from the values above (shown inline)
+#   [JLC-TOL]  JLCPCB board thickness tolerance +-10% for >= 1.0 mm boards (jlcpcb.com/capabilities/pcb-capabilities, as
+#              used for ADR-009); applies to the 1.6 mm main board and the 1.0 mm FR4 spacer
+#   [IPC610]   IPC-A-610 class 2, THT lead protrusion: minimum = lead end discernible in the solder, maximum 2.5 mm
+
+meta:
+  revision: 5   # rev 5 (2026-12-15, user): external H 80 -> 65, lid_inner_Z 55.4 -> 40.4; no board-side value changed. rev 2: D1-D4 decided by the user 2026-12-14. rev 3: pots lifted on a 1.0 mm spacer, jack pins trimmed (placement checkpoint)
+  # rev 4 (2026-12-15, enclosure-designer, Gate 6 G6-01/03/04): panel holes enlarged (jack 12.0, pot 7.8, toggle 5.6), jack spacer
+  #   ring (printed, 1 per jack) and panel hardware stack, USB-C height verified [DS-HRO], light-pipe axis Z 2.4 (was ~4),
+  #   wall_why corrected (panel + spacer must be THICKER than the 3.0 nose), heat-set insert chosen [INS], enclosure fastening block.
+  #   No board-side value changed (PCB untouched).
+  date: '2026-12-15'
+  owners: [pcb-layout, enclosure-designer]
+  rule: Any change here is made in this file first, then in the PCB and the enclosure script.
+
+# --------------------------------------------------------------------------------------------------
+coordinate_system:
+  origin: board FRONT-LEFT corner (sharp-corner intersection of the front and left edges), top copper surface
+  axes:
+    X: to the right, seen from the top with the front panel toward the viewer
+    Y: toward the REAR panel (front edge Y = 0, rear edge Y = board.depth)
+    Z: up; Z = 0 is the top surface of the PCB (L1), the bottom surface is Z = -1.6
+  kicad_mapping:
+    rule: x_kicad = 100 + X ; y_kicad = 200 - Y   (KiCad y points down). Set the KiCad aux/drill origin to (100, 200).
+    why: one fixed affine map keeps the layout script, the board STEP and the enclosure script in one frame
+  enclosure_frame:
+    rule: enclosure coordinates = board coordinates + (5.0, 3.0, 22.1); i.e. the enclosure's outer
+      front-left-bottom corner is at board (-5.0, -3.0, -22.1)
+    why: '[CALC] X: (160 - 150)/2 = 5.0; Y: front wall 2.5 + 0.5 gap = 3.0; Z: floor 2.5 + standoff 18.0 + board 1.6 = 22.1'
+
+# --------------------------------------------------------------------------------------------------
+enclosure:
+  external: {W: 160.0, D: 100.0, H: 65.0}
+  why: '[REQ R7.3] ~160 x 100 x 65 outside (H 80 -> 65, user 2026-12-15, rev 5: the 15 mm come off the top; the bottom is set by the pots under the board); each printed part fits a 220 x 220 bed'
+  material: PETG, FDM
+  wall: {sides: 2.5, front_panel: 2.5, rear_panel: 2.5, floor: 2.5, lid_top: 2.5}
+  wall_why: '>= 2.4 mm rule (brief Phase 6). Front panel 2.5: the NMJ ferrule (head 3.74, shank 5.79) screws INTO the 3.0 mm
+    jack nose [DS-NTK], so panel + spacer must be THICKER than 3.0 or the ferrule bottoms on the nose without clamping:
+    2.5 + 1.2 spacer ring = 3.7 > 3.0 (front_panel.parts.jack.panel_side). The pot bushing (7.0) and toggle bushing (5.59)
+    leave 4.5 / 3.09 of thread outside 2.5 for their nut + washer. (rev 3 wording "<= 3.0 because the nose is 3.0" was backwards.)'
+  internal: {W: 155.0, D: 95.0, H: 60.0}
+  internal_why: '[CALC] 160-2x2.5, 100-2x2.5, 65-2x2.5'
+  panel_planes_board_frame:
+    front_panel_inner_face_Y: -0.5
+    front_panel_outer_face_Y: -3.0
+    rear_panel_inner_face_Y: 94.5
+    rear_panel_outer_face_Y: 97.0
+    side_inner_faces_X: [-2.5, 152.5]
+    floor_top_Z: -19.6
+    lid_inner_Z: 40.4
+    why: '[CALC] from wall thicknesses, board 150 x 94 centred in X, 0.5 mm gap board edge -> panel inner face front and rear'
+  assembly_concept:
+    proposal: 'bottom tray (floor + standoff bosses) + separate front and rear panel plates that drop into grooves in the tray
+      + U-shaped lid. (rev 4: the PCB is bolted to the FRONT plate only, nuts finger-tight; board + plate are lowered and the
+      board screwed to the bosses; the rear plate follows; see fastening.order.)'
+    why: The pot bushing sticks 7 mm through the front panel; a one-piece front wall would need the board to slide 7 mm
+      forward after lowering, and the rear gap is only 0.5 mm. Separate panel plates avoid that. Phase 6 may refine (DECISION D4).
+  rubber_feet: '[ASSUME] 4 x self-adhesive bumpers Ø10-12 x 3 mm in 0.6 mm recesses (enclosure.py FOOT_RECESS); knob clearance to the table counts them (see front_panel.knob_clearance)'
+  fastening:   # rev 4, enclosure-designer (Phase 6); details and reasons in mech/enclosure.py
+    order: 'tray (feet stuck on first, so no plate edge bears on the bench) -> board + front plate (nuts finger-tight) lowered, board screwed to the standoffs -> panel nuts tightened -> rear plate
+      lowered, 2 screws -> light pipe -> lid lowered, 4 screws. Every part moves straight down (fit_check.py section 6).'
+    front_plate: 'held only by the panel parts on the board (no screws to the tray): bottom rim 0.3 above the floor, side rims and top
+      rim inside the lid (0.2), V-groove in the top rim for the lid key. Avoids two hard datums (Gate 6 G6-02).'
+    rear_plate: 'no features inside the board footprint below the lid; located in X/Z by 2 x M3 x 8 button heads (Ø3.4 clearance) from the
+      rear into tray rear blocks at X 30 / 120, Z -15.6, in Y by the block faces (Y 94.5), at the top by the lid V-key.'
+    lid: '4 x M3 x 8 button heads through the side walls into tray side blocks at Y 16 / 66, Z -15.6; V-rib keys into both plates.'
+    inserts: '10 x M3 x 5.7 [INS]: 4 standoffs, 4 side blocks, 2 rear blocks'
+
+# --------------------------------------------------------------------------------------------------
+board:
+  outline: {W: 150.0, D: 94.0}
+  outline_why: '[ARCH 9] asked for ~150 x 90. Width 150 leaves 2.5 mm to each side wall (internal 155). Depth increased
+    from 90 to 94 so that both panels sit 0.5 mm from the board edges (internal depth 95 - 2 x 0.5); this puts the
+    USB-C mating faces and the front-part mounting faces on the panel inner faces with no free-hanging overhang > 0.5 mm.
+    Fits: X 150 <= 155 - 2 x 2.5 clearance; Y 94 <= 95 - 2 x 0.5. Board area 141 cm^2 (risk K11).'
+  corner_radius: 2.0
+  corner_radius_why: '[ASSUME] clears the >= 1 mm inner fillets of the printed tray; no part sits in a corner'
+  thickness: 1.6
+  thickness_why: 'JLC04161H-3313 nominal 1.6 mm (ADR-009); 1.56 mm computed from the listed layers'
+  layers: 4 (L1 signal/parts, L2 solid GND, L3 power pours + GND fill, L4 signal) - ADR-009
+  copper_to_edge_min: 0.3
+  copper_to_edge_why: 'JLCPCB capability 0.2 mm for routed edges (jlcpcb.com/capabilities/pcb-capabilities, read 2026-12-14) + 0.1 margin'
+  sides_used:
+    top: all SMT + jacks J501-J801 + toggles SW601-SW801 + USB-C J1/J2 + LED D3
+    bottom: 'pots RV501-RV801 only, each on a 1.0 mm FR4 spacer (front_panel.parts.pot.spacer). No bottom SMT planned.'
+  thickness_tolerance: 0.16
+  thickness_tolerance_why: '[JLC-TOL] +-10% of 1.6'
+
+mounting_holes:
+  refs: [H1, H2, H3, H4]
+  footprint: MountingHole:MountingHole_3.2mm_M3 (NPTH, already in the schematic)
+  hole_diameter: 3.2
+  positions:   # board frame, hole centres
+    H1: {X: 4.5,   Y: 28.0}
+    H2: {X: 145.5, Y: 28.0}
+    H3: {X: 4.5,   Y: 89.5}
+    H4: {X: 145.5, Y: 89.5}
+  positions_why: 'Rear holes 4.5 mm from the side and rear edges. Front holes at Y 28 because the front 24 mm strip is full of
+    jacks (jack courtyard reaches Y 23.5 [FP]); 4.5 mm side inset keeps the Ø10 boss inside the board outline.
+    Front holes clear J501 (X <= 22.1) and RV801 (X <= 143.0, bottom side, Y <= 9.1).'
+  keepout_top_diameter: 7.0
+  keepout_top_why: 'M3 pan head Ø5.5 + washer Ø7 [ASSUME ISO 7089 M3 washer 7.0]; no copper, no parts'
+  keepout_bottom_diameter: 10.0
+  keepout_bottom_why: 'printed boss Ø9 around an M3 x 5.7 heat-set insert (hole Ø4.0 [INS]) + 0.5; wall (9 - 4)/2 = 2.5 >= 1.6 min [INS]'
+  keepout_inner_layers_diameter: 7.0
+  standoff:
+    height: 18.0
+    height_why: 'Board bottom must clear the bottom-mounted pots: spacer 1.0 + pot body 6.5 + 4.85 = 12.35 below the board [DS-ALPS
+      drawing 2]; + >= 2 mm clearance -> >= 14.4. Kept at 18 so the knobs (Ø15, axis 9.1 below the top surface) end
+      5.5 mm above the case bottom (see front_panel.knob_clearance).'
+    type: printed boss with M3 heat-set insert from the top, M3 x 6 pan-head screw + Ø7 washer through the board
+    insert: {thread: M3, length: 5.7, hole_diameter: 4.0, hole_depth: 6.5, min_wall: 1.6, why: '[INS] ruthex RX-M3x5.7 (or equivalent); depth = 5.7 + 0.8 melt overflow'}
+    datum: 'The standoff tops are THE vertical datum of the board + front-plate unit; the front plate floats 0.3 above the floor (enclosure.fastening)'
+
+height_limits:
+  top_max_component_height: 30.0
+  top_why: 'lid inner surface is 40.4 above the board top (rev 5); 30 leaves room for lid ribs and vents. Tallest top part is the jack (15.67 [DS-NTK]).'
+  bottom_max_component_height: 13.0
+  bottom_why: 'floor top is 18.0 below the board bottom; tallest bottom part is the pot on its spacer (1.0 + 11.35 = 12.35 [DS-ALPS]); 5.65 mm to the floor; bottom SMT, if ever needed, <= 3 mm outside the pot strip'
+  tallest_parts:
+    - {ref: J501-J801, side: top, height: 15.67, why: '[DS-NTK] body top 15.67 above the seating plane'}
+    - {ref: SW601-SW801, side: top, height: 9.65, why: '[DS-DW p.27] 0.51 standoff + 9.14 case'}
+    - {ref: RV501-RV801, side: bottom, height: 12.35, why: '[DS-ALPS] spacer 1.0 + 6.5 (shaft axis) + 4.85 (to body top)'}
+    - {ref: J1 J2, side: top, height: 3.26, why: '[DS-HRO] 3.26 above the PCB (verified rev 4)'}
+
+# --------------------------------------------------------------------------------------------------
+front_panel:
+  layout: 'DECISION D1. Recommended option C ("two rows"): upper row = 4 jacks + 3 toggles on the TOP side; lower row = 4 knobs,
+    pots mounted on the BOTTOM side. The side-by-side arrangement of architecture 9 does not fit (see analysis below).'
+  group_pitch: 37.5
+  group_pitch_why: '[ARCH 9] 37.5 mm; 4 x 37.5 = 150 = board width'
+  reference_plane: 'All front parts mount with their mounting face on the front panel inner face (Y = -0.5) and overhang the board
+    front edge by 0.5 mm.'
+  parts:
+    jack:
+      refs: [J501, J601, J701, J801]
+      mpn: Neutrik NMJ6HCD2
+      side: top
+      X_axis: [12.0, 49.5, 87.0, 124.5]
+      Z_axis: 8.14
+      Z_axis_why: '[DS-NTK] side view: axis 8.14 above the seating plane; body top 15.67'
+      pin_length_below_seating: 4.0
+      pin_length_why: '[DS-NTK] side view "4 [.157]": solder pins 4.0 below the seating plane (= board top) -> 2.4 below the board bottom untrimmed'
+      pin_trim:
+        protrusion_below_board: 0.5
+        tolerance: 0.1
+        pins: [R, S]
+        applies_to: 'R and S pins (X_axis + 8.115, Y 9.85 / 3.50) of every jack: they sit under the pot (body edge X_axis + 9.0). Trimming all 6 pins the same is fine.'
+        note: 'ASSEMBLY: before the pots go on, trim the jack R and S pins to 0.5 +-0.1 mm below the board bottom (cut 1.9 of the 2.4 mm).
+          Preferred: pre-cut the pins to 2.1 mm below the jack seating plane (1.6 board + 0.5) before insertion. If cut after soldering,
+          reflow/inspect the joint afterwards (IPC-A-610 cut-after-solder). The joint must not stand higher than the cut lead end.'
+        why: '[CALC] pot seating plane is t = 1.0 (spacer) below the board bottom; clearance = t - protrusion = 1.0 - 0.5 = 0.5 nominal,
+          worst (1.0 - 0.1) - (0.5 + 0.1) = 0.30 >= 0.3 required. 0.4 minimum protrusion keeps the lead end discernible [IPC610].'
+      body: {width: 18.2, length: 20.61, height: 15.67, front_face_Y: -0.5, rear_Y: 20.11}
+      body_why: '[DS-NTK] 18.2 wide, 20.61 body, 3.0 threaded nose in front of the body; [FP] fab outline -3.91..16.7 = 20.61'
+      pins: 'T, R, S row at X_axis + 8.115, Y = 16.20 / 9.85 / 3.50 (T/R/S); TN, RN, SN row at X_axis - 8.115, same Y.
+        Ø1.4 drill, Ø3.0 pad [FP]. [DS-NTK] PCB layout: T 16.7, R 10.35, S 4.0 behind the panel rear face; rows 16.23 apart.'
+      footprint_origin: 'pad T at (X_axis + 8.115, 16.20); footprint +x axis points to -Y (ferrule toward the front edge)'
+      overhang: 'body front face 0.5 mm in front of the board edge; nose (3.0 long) passes into the 2.5 mm panel'
+      panel_hole_diameter: 12.0
+      panel_hole_why: '[DS-NTK] cut-out Ø11.4 (nose ≈ Ø11.3 scaled) + 0.6 (rev 4, Gate 6 G6-01): the 11 bushings pass one PETG plate whose
+        shrink over the 126 mm hole span is 0.25-0.5 mm, plus THT float; the hole is covered by the Ø15.5 spacer ring (1.75 mm overlap).'
+      spacer_ring: {ID: 11.7, OD: 15.5, T: 1.2, qty: 4, why: 'printed PETG (mech/out/jack_spacer.*). ID = nose ≈ Ø11.3 [DS-NTK, scaled] + 0.4 so
+        it centres on the nose; OD 15.5 < ferrule flange ≈ 15.7 so it hides under it; T 1.2 = the Neutrik spacer thickness [DS-NTK]'}
+      panel_side: 'outside the panel: printed PETG spacer ring (spacer_ring, 1 per jack) under
+        the chrome ferrule (flange ≈ Ø15.7, A/F 11 hex [DS-NTK]). The ferrule screws INTO the 3.0 nose, so the stack panel 2.5 + ring 1.2
+        = 3.7 must exceed 3.0 for it to clamp (0.7 margin); shank 5.79 still engages ≈ 5.1. Neutrik shows 3 x 1.2 spacers on the drawing
+        but supply with the jack is not confirmed by the listings, hence the printed ring. Check clamping on a sample.'
+    pot:
+      refs: [RV501, RV601, RV701, RV801]
+      mpn: Alps RK09712200HA
+      side: bottom
+      X_axis: [25.75, 63.25, 100.75, 138.25]
+      X_axis_why: 'jack X + 13.75. The pot pins come through to the top side; 13.75 keeps the nearest pot pad (Ø1.8 at
+        X+11.25, Y 4.5) 0.9 mm from the jack S pad (Ø3.0 at X+8.115, Y 3.5) [CALC], and keeps the knob 21.3 mm
+        (centre-to-centre) from the jack axis so a plug handle up to Ø20 [ASSUME] clears the knob.'
+      Z_axis: -9.10
+      Z_axis_why: '[DS-ALPS drawing 2] shaft axis 6.5 from the seating plane; seating plane = board bottom (-1.6) - spacer 1.0 = -2.6 -> -9.1'
+      seating_plane_Z: -2.60
+      pin_length_below_seating: 3.5
+      pin_length_why: '[DS-ALPS drawing 2] terminals 3.5 below the seating plane (frame tabs on the seating plane, body face ~0.3 above it)'
+      pin_protrusion_top: 0.90
+      pin_protrusion_why: '[CALC] 3.5 - spacer 1.0 - board 1.6 = 0.90 above the top copper (>= 0.5 required for a class 2 fillet, [IPC610]).
+        Worst case spacer +0.1 and board +0.16 [JLC-TOL]: 3.5 - 1.1 - 1.76 = 0.64 >= 0.5. Terminal length tolerance is not given in the catalog (UNVERIFIED).'
+      spacer:
+        thickness: 1.0
+        tolerance: 0.1
+        material: 'FR4 1.0 mm, no copper (order as a bare JLC PCB, 4 + spares; any FR4/G10 sheet of 1.0 +-0.1 works). Not printed PETG: it
+          sits 1 mm from the solder joints and would soften (Tg ~80 C); nylon washers do not fit a 6-pin 2.5 mm grid.'
+        outline: {X: [-3.5, 3.5], Y: [1.0, 8.5], note: 'X relative to the pot X_axis, Y board frame: 7.0 x 7.5 mm, centred on the pin field'}
+        holes: '6 x Ø1.3 at X_axis -2.5 / 0 / +2.5, Y 4.49 and 7.00 (the pot pin grid). Ø1.3 > PCB drill 1.1 [FP], so any pin that fits
+          the board fits the spacer.'
+        why: '[CALC] t chosen so that (1) pot seating plane clears the trimmed jack R/S joints by >= 0.3 worst case: (t - 0.1) - (0.5 + 0.1) >= 0.3
+          -> t >= 1.0; (2) pot pins protrude >= 0.5 above the top copper worst case: 3.5 - (t + 0.1) - 1.76 >= 0.5 -> t <= 1.14.
+          t = 1.0 (standard FR4 thickness) meets both. t = 1.2 fails (2): 3.5 - 1.32 - 1.76 = 0.42.
+          Outline edge X_axis - 3.5 stays 0.64 mm from the jack S/R pad edge (Ø3.0 at X_axis - 5.635) so the spacer never rests on a joint.'
+      body: {width: 9.5, height: 11.35, depth_behind_mount_face: 9.55, mount_face_Y: -0.5, rear_Y: 9.05}
+      body_why: '[DS-ALPS drawing 2] W 9.5, 6.5 + 4.85, 9.55 behind the mounting surface'
+      bushing: 'M7 x 0.75, 7.0 long -> front end at Y -7.5; 4.5 mm of thread outside a 2.5 mm panel for nut + washer [DS-ALPS]'
+      shaft: 'Ø6, flat (4.5 across), L1 = 20 from the mounting surface -> tip at Y -20.5, 17.5 beyond the panel outer face; flat length 12 [DS-ALPS]'
+      pins: 'two rows of 3 on a 2.5 grid at Y = 4.5 and 7.0 (5.0 and 7.5 behind the mounting surface), X_axis -2.5 / 0 / +2.5 [DS-ALPS
+        mounting-hole drawing; FP pads 1.87 / 4.38 with the mount face at 9.37]. The 8-hole superset footprint (lcsc:RES-ADJ-TH_RK0971221XXX) also has 2 switch
+        holes (SW1/SW2) 13.75 behind the mount face -> Y 13.25, X_axis +-2.5; plated, unpopulated, they block that spot on both sides.'
+      footprint_origin: 'footprint (0,0) is 9.37 behind the mounting surface -> Y = 8.87; flipped to B.Cu; footprint +y points to -Y'
+      panel_hole_diameter: 7.8
+      panel_hole_why: 'M7 bushing + 0.8 (rev 4, Gate 6 G6-01): the pot axis is referenced to the board BOTTOM through the spacer, so its Z
+        offset to the jacks/toggles varies ±0.26 (board ±0.16 [JLC-TOL] + spacer ±0.1) on top of the plate shrink in X. Covered by the
+        Ø12 washer / A/F 10 nut (2.1 mm overlap). RK097 has no anti-rotation tab in drawing 2 -> none in the panel.'
+      panel_side: 'washer Ø12 x 0.5 + M7 x 0.75 hex nut A/F 10 x 2.0: Synth-Parts MM7x075Bl (item 5891, verified 2026-12-15,
+        docs/reviews/n15_pot_nut.md; washer = Alps geometry, no orderable part verified). Not supplied with the pot; the pots are soldered, so the plate is
+        also held without them (jack ferrules + toggle nuts).'
+      knob: {diameter: 15.0, axis_Z: -9.10, bottom_Z: -16.60, why: '[ASSUME] Ø15 per task brief; Phase 6 knob model, D-flat to the 4.5 mm flat.
+        Axis Z -9.1 (rev 3, spacer); knob bottom -9.1 - 7.5 = -16.6 board Z = 5.5 above the case bottom'}
+    toggle:
+      refs: [SW601, SW701, SW801]   # groups 2-4 only
+      mpn: Dailywell 2MD3T2B1M6RES
+      side: top
+      X_axis: [35.0, 72.5, 110.0]
+      X_axis_why: 'jack X(n) - 14.5: toggle courtyard (+-4.23 [FP]) and jack courtyard (+-10.115 [FP]) do not overlap (0.15 gap);
+        on the panel the toggle nut (7.0 A/F, ~8 across corners [DS-DW p.29]) has 3.5 mm to the jack ferrule'
+      Z_axis: 5.08
+      Z_axis_why: '[DS-DW p.27 M6 DPDT] case 9.14 tall on a 0.51 standoff, bushing centred on the case -> 0.51 + 9.14/2 = 5.08.
+        DERIVED from the drawing (the axis height is not dimensioned directly): confirm on the 3D model / a sample.'
+      body: {width: 8.13, height_above_pcb: 9.65, front_face_Y: -0.5, depth: 9.1}
+      body_why: '[DS-DW p.27] 8.13 x 9.14 case, 0.51 standoff; [FP] silk 9.1 deep; 3D model name says W8.1 H9.6'
+      bushing: '10-48 UNS-2A (Ø4.83), 5.59 long -> 3.09 of thread outside a 2.5 mm panel for the nut (1.19) + lock washer (0.46) [DS-DW p.26, p.29]'
+      lever: 'T2 actuator; for M6 terminals the tip is 5.33 - 0.40 = 4.93 beyond the bushing [DS-DW p.26 note] -> tip at Y -11.02, 8.0 beyond the panel. Swings in X (left/right).'
+      pins: 'support pins 7/8 at Y 3.51 (X_axis +- 2.54); terminal rows Y 8.59 (pads 1-2-3) and 11.13 (pads 4-5-6) at X_axis +2.54 / 0 / -2.54
+        [DS-DW p.27: 4.01 from the case face to the first row, 5.08 row-to-support, 2.54 between rows; FP pads -1.27/-3.81/+3.81 with the face at 7.83]'
+      footprint_origin: 'footprint (0,0) is 7.83 behind the case face -> Y = 7.33; footprint +y points to -Y'
+      panel_hole_diameter: 5.6
+      panel_hole_why: '[DS-DW p.29] 10-48 bushing panel hole Ø4.95 (no locking ring) + 0.65 (rev 4, Gate 6 G6-01, plate shrink + THT float);
+        covered by the nut A/F 7.0 (0.7 mm overlap at the flats) and the lock washer.'
+      panel_side: 'lock washer 0.46 + hex nut 10-48 A/F 7.0 x 1.19 [DS-DW p.29], supplied with the switch per DS-DW'
+      labels: '[REQ R7.2] "1 OFF 2", "1 OFF 3", "1 OFF 4" (user 2026-12-15; arc over the lever, enclosure.py TOGGLE_TXT); which lever side is source 1 is checked on a sample (netlist_spec toggle_positions). Lever moves left/right.'
+  heights_summary_Z_board_top:   # what the enclosure designer needs per opening
+    jack_axis: 8.14
+    toggle_axis: 5.08
+    pot_axis: -9.10
+    usb_axis: 1.63
+    note: 'Enclosure Z (from the outside bottom) = board Z + 22.1 -> jack 30.24, toggle 27.18, pot 13.00 (rev 3: was 14.00), USB 23.73'
+  knob_clearance:
+    knob_bottom_above_case_bottom: 5.5
+    why: '[CALC] pot axis 13.0 above the case bottom - knob radius 7.5 = 5.5 (rev 3: spacer lowers the axis 1.0). Plus rubber feet (~3 [ASSUME]) -> ~8.5 above the table.'
+  collision_checks:   # [CALC], all centre-to-centre in the panel plane (X, Z)
+    knob_to_jack_plug: 'Δx 13.75, Δz 8.14 + 9.10 = 17.24 -> 22.05 mm vs 7.5 + 10 (Ø20 plug handle [ASSUME]) = 17.5: 4.55 mm clear'
+    knob_to_next_toggle: 'knob n at X+13.75, toggle n+1 at X+23.0: Δx 9.25, Δz 5.08 + 9.10 = 14.18 -> 16.93 vs 7.5 + 4 = 11.5: 5.43 mm clear'
+    knob_to_knob: '37.5 pitch, 22.5 mm between knob edges'
+    toggle_to_own_jack_ferrule: 'Δx 14.5 vs flange radius ~7 + nut 4 = 11: 3.5 mm clear; lever tip (Z 5.08, ±2 swing) to a Ø20 plug axis: >= 12.5 vs 10'
+    panel_extent: 'jack 1 ferrule left edge X 5.0 (10.0 from the case side); knob 4 right edge X 145.75 (9.25 from the case side)'
+  side_by_side_analysis:   # why architecture 9's single row does not fit
+    widths_on_panel: 'knob Ø15 + jack ferrule Ø~14 + toggle nut ~8 = 37 mm per group with zero gaps, vs 37.5 pitch'
+    widths_on_pcb: 'courtyards jack 20.2 + pot 9.6 + toggle 8.5 = 38.3 mm per group > 37.5 [FP]'
+    single_row_best_case: 'with 3 mm finger gaps the 11 parts need ~172 mm of board width (P1-J1 17.5, then 3 x (14.5 + 14.5 + 17.5), + end halves)'
+    conclusion: 'does not fit 150 mm. Options in decisions.D1.'
+
+# --------------------------------------------------------------------------------------------------
+rear_panel:
+  usb_c:
+    refs: {J1: USB, J2: 5V DC}
+    mpn: HRO TYPE-C-31-M-12 (top-mount SMD + THT shell pegs)
+    side: top
+    X_center: {J1: 75.0, J2: 135.0}
+    X_why: 'J1 central so the hub sits between source lanes 2 and 3 and the 4 downstream pairs are about equal (layout_plan.md);
+      J2 at the right, next to the aux input protection and the power block. 60 mm apart: overmold pockets never touch.'
+    mating_face_Y: 94.5
+    overhang_beyond_board_edge: 0.5
+    footprint_origin: 'footprint (0,0) at Y = 94.5 - 3.65 = 90.85 (fab body +-3.65, opening at +y) [HRO-FP]; footprint +y points to +Y'
+    body: {width: 8.94, length: 7.30, height: 3.26}
+    body_why: '8.94 x 7.30 from [HRO-FP] F.Fab and [DS-HRO] (8.94 wide, 7.35 long); height 3.26 above the PCB [DS-HRO], verified rev 4'
+    Z_axis: 1.63
+    Z_axis_why: '[DS-HRO] 3.26 / 2; the 8.34 x 2.56 opening centre scales to ≈ 1.66 on the drawing (Δ 0.03, inside the 7.0 overmold opening)'
+    panel_opening:
+      receptacle_cutout: {W: 9.5, H: 3.9, why: 'shell 8.94 x 3.26 + ~0.3 per side'}
+      overmold_pocket: {W: 13.0, H: 7.0, depth: 'full panel thickness 2.5', corner_radius: 1.5,
+        why: 'USB Type-C plug overmold max 12.35 x 6.5 (Type-C spec, from memory, not re-fetched) + 0.3/side FDM tolerance; mating face sits on the panel inner face so a full-length plug seats'}
+      centre: 'X_center, Z 1.63 (pocket bottom reaches Z -1.87, i.e. just below the board; fine because the panel is a separate plate)'
+    labels: '[REQ R7.2] "USB" above J1, "5V DC" above J2'
+  led:
+    ref: D3
+    part: XINGLIGHT XL-B1615OGW, 1.6 x 1.5 top-view SMD [BOM]
+    side: top
+    position: {X: 90.0, Y: 92.75}
+    position_why: 'rear edge next to J1 (USB link indicator, R7.1); 1.25 from the edge so a light pipe can sit over it; clear of J1 courtyard (X <= 80.3)'
+    light_path: 'DECISION D3 (light pipe). rev 4: Ø3.0 clear PMMA rod, 5.75 long, 45° polished inner end over D3, axis Z 2.4, through a
+      keyed D-hole in the rear plate (Ø3.3 with a flat 1.25 above the axis; the rod gets a matching full-length flat 1.15 from its
+      axis on top, sanded, so the 45° face cannot rotate).'
+    light_pipe: {D: 3.0, flat_from_axis: 1.15, hole_D: 3.3, hole_flat_from_axis: 1.25, length: 5.75,
+      why: 'rod Ø3 + 0.3 hole tolerance; flat 0.35 deep (0.1 clearance to the hole flat) keys rotation; length = D3 Y 92.75 - 1.5 to the rear outer face 97.0'}
+    light_pipe_axis_Z: 2.4
+    light_pipe_axis_why: '[CALC] LED height 0.6 [ASSUME, 1615 top-view LEDs are 0.55-0.6] + 0.3 gap + rod radius 1.5 = 2.4. rev 3 said "Z ~4"
+      as a placeholder; 2.4 keeps the 45° face directly over the LED.'
+    keepout: '5 x 5 mm around D3 on the top side for the pipe holder; no parts > 1 mm'
+
+# --------------------------------------------------------------------------------------------------
+keepouts:
+  - {name: front_strip_top, side: top, X: [0, 150], Y: [0, 24], rule: 'jacks, toggles and pot pins only; SMT allowed in the free pockets (OPA1622 stages, layout_plan.md); no part taller than 3 mm outside the jack/toggle bodies'}
+  - {name: pot_strip_bottom, side: bottom, X: 'X_axis +- 5.5', Y: [-0.5, 9.6], rule: 'pot bodies on 1.0 mm spacers; nothing else on the bottom here.
+      Other THT leads under a pot body only if trimmed (jack R/S: front_panel.parts.jack.pin_trim); scripts/check_placement.py check 8 (3D)'}
+  - {name: pot_pins_top, side: top, rule: 'pot pins protrude 0.9 mm on top (3.5 pin - 1.0 spacer - 1.6 board [DS-ALPS]); no parts within 1 mm of these pads'}
+  - {name: rear_strip, side: top, X: [0, 150], Y: [84, 94], rule: 'J1, J2, D3 and the USB/aux input protection only'}
+  - {name: mounting_holes, rule: 'see mounting_holes keepout_* diameters, all layers'}
+  - {name: board_edge, rule: 'copper >= 0.3 from the outline; front and rear edges: no SMT within 1.0 (panel plate grooves)'}
+
+# --------------------------------------------------------------------------------------------------
+decisions:   # 🧑 DECIDED by the user 2026-12-14: D1 = C (two rows, pots on the bottom side), D2 accepted (150 x 94),
+             # D3 = light pipe to a rear-panel hole, D4 accepted (tray + front/rear panel plates + U lid). The yaml above encodes these.
+  D1:
+    question: Front-panel arrangement (the single row "pot + jack + toggle side by side at 37.5 pitch" does not fit 150 mm)
+    options:
+      A: 'Keep pots and jacks side by side on top (pot-jack 17 mm, knob-to-ferrule gaps 2.5 and 6 mm), toggles on the BOTTOM side in a lower
+        row left of each pot. Cramped: the toggle lever sits under the knob edge (~2 mm vertical gap) and toggle pads come within 0.35 mm of jack pads.'
+      B: 'All three side by side on the top side with ~3-4 mm finger gaps: board ~172 x 94, enclosure ~182-190 mm wide. Simplest PCB/assembly,
+        but changes R7.3 (~160 W) -> needs a requirement change.'
+      C: 'RECOMMENDED. Two rows, 160 W kept: jacks + toggles on top (upper row), pots on the bottom side (lower row of knobs, 16.2 mm below
+        the jack axis). Generous knob spacing (22.5 mm edge to edge), no plug/knob clash. Costs: 4 pots soldered from the top while
+        mounted on the bottom (hand solder or JLC THT option - CHECK that JLC accepts bottom-side THT), standoffs 18 mm, pot footprint flipped (verify pin map in 3D).'
+    cost_to_reverse: high once placement starts (moves the whole front strip and the standoff height)
+  D2:
+    question: Board depth 94 instead of ~90 (architecture 9)
+    recommendation: accept; it only fills the space to the panels. Board stays 150 wide.
+  D3:
+    question: Status LED light path (D3 is a top-view 1615 LED at the rear edge)
+    options: {pipe: 'light pipe to a rear-panel hole (recommended)', window: 'plain rear-panel window, dim', front: 'move D3 to the front panel area: needs a pipe too, and the front strip is full'}
+  D4:
+    question: Enclosure split (tray + separate front/rear plates + U-lid) - Phase 6 may refine; needed now only for the 0.5 mm board-to-panel gaps.
+
+open_items:
+  - Pot terminal length tolerance (3.5 nominal, none in the catalog) and the jack pin trim (0.5 +-0.1) - check the pot pin protrusion and the
+    pot-to-joint gap on the first assembled board (feeler gauge 0.3 between pot frame and the jack R/S joints).
+  - (closed rev 4) USB-C height 3.26 verified on [DS-HRO].
+  - NMJ6HCD2 ferrule clamping with panel 2.5 + printed 1.2 ring (3.7 > nose 3.0): check on a sample.
+  - Pot M7 x 0.75 nut + washer: not stated as included by Alps / LCSC; source separately (no part number verified).
+  - Toggle bushing axis 5.08 is derived (0.51 + 9.14/2), not dimensioned: confirm on a sample or the 3D model.
+  - Plug handle diameter assumed <= 20 mm for the knob clearance.
+  - Knob Ø15 assumed; Phase 6 knob design.
